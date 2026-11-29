@@ -146,6 +146,13 @@
 															}
 														}
 														$config->commit();
+														// R-11: data struk disimpan di session, tidak dikirim lewat URL
+														$_SESSION['struk'] = array(
+															'id_nota' => $nextNoTransaksi,
+															'nm_member' => $_SESSION['admin']['nm_member'],
+															'bayar' => $bayar,
+															'kembali' => $hitung
+														);
 														echo '<script>alert("Belanjaan Berhasil Di Bayar !");</script>';
 													}catch(Exception $e){
 														if($config->inTransaction()){
@@ -187,7 +194,7 @@
 												<td><input type="text" class="form-control" value="<?php echo $hitung;?>"></td>
 												<td></td>
 												<td>
-													<a href="print.php?nm_member=<?php echo urlencode($_SESSION['admin']['nm_member']);?>&bayar=<?php echo $bayar;?>&kembali=<?php echo $hitung;?>" target="_blank">
+													<a href="print.php" target="_blank">
 													<button class="btn btn-default">
 														<i class="fa fa-print"></i> Print Untuk Bukti Pembayaran
 													</button></a>

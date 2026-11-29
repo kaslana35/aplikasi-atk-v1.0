@@ -199,6 +199,18 @@
 				return $hasil;
 			}
 
+			// R-11: struk diambil dari nota yang sudah dibayar, bukan dari keranjang
+			function struk($id_nota){
+				$sql ="SELECT detail_nota.jumlah, detail_nota.total, barang.nama_barang
+						from detail_nota
+						left join barang on detail_nota.id_barang=barang.id_barang
+						where detail_nota.id_nota=?
+						ORDER BY detail_nota.id";
+				$row = $this -> db -> prepare($sql);
+				$row -> execute(array($id_nota));
+				return $row -> fetchAll();
+			}
+
 			function jml(){
 				$sql ="SELECT SUM(harga_beli*stok) as byr FROM barang";
 				$row = $this -> db -> prepare($sql);

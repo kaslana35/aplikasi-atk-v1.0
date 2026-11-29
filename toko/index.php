@@ -10,7 +10,9 @@
 			//  admin
 				include 'admin/template/header.php';
 				include 'admin/template/sidebar.php';
-					if(!empty($_GET['page'])){
+					$halaman_diizinkan = array('barang','kategori','user','jual','laporan','pengaturan');
+					if(!empty($_GET['page']) && in_array($_GET['page'], $halaman_diizinkan, true)
+						&& file_exists('admin/module/'.$_GET['page'].'/index.php')){
 						include 'admin/module/'.$_GET['page'].'/index.php';
 					}else{
 						include 'admin/template/home.php';
