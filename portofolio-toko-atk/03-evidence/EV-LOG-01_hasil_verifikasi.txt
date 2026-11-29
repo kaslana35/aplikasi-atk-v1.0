@@ -87,4 +87,56 @@ Catatan      : Output di bawah adalah ringkasan dari eksekusi nyata pada sesi ke
 [E-04] Bukti perbaikan di repository
   Commit   : dfc0f51 (login), 93e3902 (transaksi/reset/print), 928a2d1 (laporan/foto)
   Tanggal  : 29 November 2026
-  Catatan  : hardening R-08/R-11/R-12 belum di-commit pada saat verifikasi ini.
+  Catatan  : hardening R-08/R-11/R-12 telah di-commit sebagai 0e824cc.
+
+[V-11] Verifikasi R-04 (validasi MIME server-side)
+  Perintah : mime_content_type() dan getimagesize() pada file teks ber-ekstensi .jpg
+  Hasil    : mime=text/plain, getimagesize=false -> ditolak
+  Kesimpulan : $_FILES['type'] tidak lagi dipercaya; nama file juga diacak.
+
+[V-12] Verifikasi R-07 (kredensial dari environment)
+  Perintah : require config.php lalu baca $host, $user, $dbname
+  Hasil    : db_host=localhost, db_user=root, db_name=toko, koneksi=PDO
+  Kesimpulan : fallback lokal bekerja; .env.example tersedia.
+
+[V-13] Verifikasi R-03 (kinerja & availability)
+  Perintah : php 03-evidence/perf_check.php (20 request ke login.php)
+  Hasil    : gagal=0, rata_rata=0.0126 dtk, p95=0.0248 dtk, availability_sesi=100%
+  Catatan  : availability hanya untuk 20 request sesi uji, bukan 24 jam.
+
+[V-14] Verifikasi R-06 (restore backup)
+  Perintah : restore dump ke DB toko_test lalu bandingkan jumlah baris
+  Hasil    : durasi=0.33 dtk; barang 4=4, nota 6=6, detail_nota 7=7
+  Kesimpulan : restore berhasil, jauh di bawah target 30 menit.
+
+[V-15] Verifikasi R-01 (password_hash)
+  Perintah : migrasi hash admin dan simulasi login
+  Hasil    : sebelum=21232f2 (MD5), sesudah=$2y$12$...
+             verify_benar=ya, verify_salah=tidak
+             login admin/admin -> Login Sukses, session=Ijay
+             login admin/salah -> Login Gagal
+  Kesimpulan : hash lama berhasil di-upgrade; login lama & baru keduanya lolos.
+
+[V-16] Verifikasi R-05 (CSRF)
+  Perintah : POST login.php tanpa token dan dengan token
+  Hasil    : tanpa token -> "Token CSRF tidak valid."
+             dengan token -> Login Sukses
+             render user=3 token, jual=2 token + header X-CSRF-Token,
+             barang=1, kategori=1, pengaturan=1
+  Kesimpulan : token hadir di form POST dan AJAX; POST tanpa token ditolak.
+
+[V-17] Perbaikan aset statis (404)
+  Temuan   : GET /assets/css/style-responsive.css -> 404. Pemeriksaan lanjutan menemukan
+             jquery-1.8.3.min.js, gritter css/js, dan sparkline-chart.js juga hilang.
+  Tindakan : buat file pengganti (style-responsive.css, gritter plugin/css, sparkline stub)
+             dan hapus referensi jquery duplikat di footer.php.
+  Hasil    : 5 URL diuji via HTTP -> status 200; tidak ada path assets/ yang missing.
+  Catatan  : perbaikan aset ini tidak menambah defek fungsional pada metrik pengujian.
+
+[V-18] Perbaikan CSRF pada halaman login (GET)
+  Temuan   : PHP Fatal error: Call to undefined function csrf_input() di login.php:79
+             saat halaman login dibuka dengan GET.
+  Sebab    : config.php hanya di-require di dalam blok if(isset($_POST['proses'])).
+  Tindakan : require 'config.php' dipindah ke bagian atas login.php (setelah session_start).
+  Hasil    : GET /login.php -> 200, tidak ada Fatal error, token 64 karakter hadir.
+             POST dengan token -> Login Sukses; POST tanpa token -> ditolak.

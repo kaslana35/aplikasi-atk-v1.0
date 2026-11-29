@@ -26,10 +26,12 @@ portofolio-toko-atk/
 ├─ 02-test-case/        Test_Case_INT_SYS_UAT.md
 ├─ 03-evidence/         EV-LOG-01_hasil_verifikasi.txt,
 │                       Test_Evidence_Per_Case.md,
-│                       Peer_Review_Antar_Kelompok.md
+│                       Peer_Review_Antar_Kelompok.md,
+│                       Smoke_Test_Browser.md (template, belum diisi),
+│                       Restore_Test.md, perf_check.php
 ├─ 04-defect-log/       Defect_Log.md
 ├─ 05-laporan/          Laporan_Akhir.html, Laporan_Akhir.pdf
-├─ 06-metrik/           Dashboard_KPI.md
+├─ 06-metrik/           Dashboard_KPI.md, Kinerja_Availability.md
 ├─ 07-refleksi/         Refleksi_Tim.md
 ├─ 08-presentasi/       Slide_Outline.md, Skrip_Demo.md
 └─ README.md
@@ -44,17 +46,21 @@ UAT-01 → INT-01 → 03-evidence/Test_Evidence_Per_Case.md
        → commit dfc0f51 → retest EV-LOG-01 (V-02)
 ```
 
-Setiap angka di laporan memiliki ID bukti (EV-01…EV-07, E-01…E-03) yang lokasinya
+Setiap angka di laporan memiliki ID bukti (EV-01…EV-20, E-01…E-03) yang lokasinya
 tercantum di Bagian 7.1 laporan akhir.
 
 ## Riwayat commit perbaikan
 - `dfc0f51` &mdash; perbaikan login (hash MD5 dipindah ke PHP)
 - `93e3902` &mdash; perbaikan transaksi, reset keranjang, dan struk
 - `928a2d1` &mdash; perbaikan laporan penjualan dan ganti foto
+- `0e824cc` &mdash; hardening R-08/R-11/R-12 (whitelist modul, struk dari session, error logging)
+- Fase 1&ndash;2 (belum di-commit): R-01 password_hash, R-04 MIME server-side, R-05 CSRF,
+  R-06 uji restore, R-07 env config, R-03 pengukuran kinerja (sebagian)
 
 ## Status kelengkapan
-- Test case, defect log, bukti eksekusi, KPI, dan laporan: **tersedia**
-- Template peer review antar kelompok: **tersedia, belum diisi** (menunggu kelompok reviewer)
+- Test case, defect log, bukti eksekusi, KPI, laporan, metrik kinerja, dan uji restore: **tersedia**
+- Rekomendasi R-01/R-04/R-05/R-06/R-07: **selesai**; R-03 **sebagian**; R-02/R-09/R-10 **tertunda**
+- Template peer review dan smoke test browser: **tersedia, belum diisi**
 - Slide outline dan skrip demo: **tersedia** (`08-presentasi/`); video cadangan belum direkam
 
 ## Pernyataan penggunaan AI
