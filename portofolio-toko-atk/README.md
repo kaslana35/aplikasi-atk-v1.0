@@ -28,14 +28,19 @@ portofolio-toko-atk/
 │                       Test_Evidence_Per_Case.md,
 │                       Peer_Review_Antar_Kelompok.md,
 │                       Smoke_Test_Browser.md (template, belum diisi),
-│                       Restore_Test.md, perf_check.php
+│                       Restore_Test.md, perf_check.php,
+│                       Konkurensi_Checkout.md,
+│                       availability_probe.php, availability_log.csv
 ├─ 04-defect-log/       Defect_Log.md
 ├─ 05-laporan/          Laporan_Akhir.html, Laporan_Akhir.pdf
-├─ 06-metrik/           Dashboard_KPI.md, Kinerja_Availability.md
+├─ 06-metrik/           Dashboard_KPI.md, Kinerja_Availability.md,
+│                       run_tests.php, fixture_test.sql, Hasil_Test_Otomatis.md
 ├─ 07-refleksi/         Refleksi_Tim.md
 ├─ 08-presentasi/       Slide_Outline.md, Skrip_Demo.md
 └─ README.md
 ```
+
+CI: `.github/workflows/tests.yml` berada di root repository, menjalankan `06-metrik/run_tests.php` pada setiap push/PR.
 
 ## Cara menelusuri bukti
 Contoh rantai keterlacakan:
@@ -54,12 +59,15 @@ tercantum di Bagian 7.1 laporan akhir.
 - `93e3902` &mdash; perbaikan transaksi, reset keranjang, dan struk
 - `928a2d1` &mdash; perbaikan laporan penjualan dan ganti foto
 - `0e824cc` &mdash; hardening R-08/R-11/R-12 (whitelist modul, struk dari session, error logging)
-- Fase 1&ndash;2 (belum di-commit): R-01 password_hash, R-04 MIME server-side, R-05 CSRF,
-  R-06 uji restore, R-07 env config, R-03 pengukuran kinerja (sebagian)
+- `12bbb26` &mdash; fase 1&ndash;2: R-01 password_hash, R-04 MIME server-side, R-05 CSRF,
+  R-06 uji restore, R-07 env config, R-03 pengukuran kinerja (sebagian), serta perbaikan aset 404
+- `6a29d10` &mdash; pembaruan laporan &amp; portofolio fase 1&ndash;2
+- R-09/R-10 (belum di-commit): `toko/fungsi/checkout.php`, trigger `ubahStok`, uji 20 checkout konkuren
+- R-02/R-03 (belum di-commit): test runner + CI, probe availability 10 sampel
 
 ## Status kelengkapan
 - Test case, defect log, bukti eksekusi, KPI, laporan, metrik kinerja, dan uji restore: **tersedia**
-- Rekomendasi R-01/R-04/R-05/R-06/R-07: **selesai**; R-03 **sebagian**; R-02/R-09/R-10 **tertunda**
+- Rekomendasi R-01/R-04/R-05/R-06/R-07/R-08/R-09/R-10/R-11/R-12: **selesai**; R-02/R-03 **sebagian** (12 test lolos, coverage belum terukur; probe 10 sampel, log 24 jam belum)
 - Template peer review dan smoke test browser: **tersedia, belum diisi**
 - Slide outline dan skrip demo: **tersedia** (`08-presentasi/`); video cadangan belum direkam
 

@@ -140,3 +140,35 @@ Catatan      : Output di bawah adalah ringkasan dari eksekusi nyata pada sesi ke
   Tindakan : require 'config.php' dipindah ke bagian atas login.php (setelah session_start).
   Hasil    : GET /login.php -> 200, tidak ada Fatal error, token 64 karakter hadir.
              POST dengan token -> Login Sukses; POST tanpa token -> ditolak.
+
+[V-19] Verifikasi R-09/R-10 (konkurensi checkout)
+  Perintah : 20 proses paralel memanggil proses_checkout() pada DB toko_konkuren
+             dengan stok BR004 = 10 dan 1 item keranjang.
+  Hasil    : sukses=10, gagal=10, nota_unik=10, duplikat=0,
+             nota_total=16, stok_akhir=0 (tidak minus), detail baru=10.
+             Checkout stok=0 -> gagal "Stok Pensil Mekanik tidak cukup", nota tidak bertambah.
+             Render index.php?page=jual -> tidak fatal, token CSRF hadir.
+  Bukti    : 03-evidence/Konkurensi_Checkout.md
+  Catatan  : implementasi belum di-commit.
+
+[V-20] Verifikasi R-02 (test otomatis)
+  Perintah : php 06-metrik/run_tests.php
+  Hasil    : 12 test dari AUT-01 sampai AUT-12 semua LULUS, pass_rate=100% (12/12)
+             DB uji toko_test_otomatis dibuat dari fixture lalu dihapus setelah uji.
+  Bukti    : 06-metrik/Hasil_Test_Otomatis.md, 06-metrik/fixture_test.sql,
+             .github/workflows/tests.yml
+  Catatan  : code coverage belum diukur (tidak ada driver xdebug/pcov), jadi R-02 baru sebagian.
+
+[V-21] Verifikasi R-03 lanjutan (monitoring availability)
+  Perintah : php 03-evidence/availability_probe.php 10 3
+  Hasil    : probe=10 up=10 down=0, availability_sesi=100%
+             log: 03-evidence/availability_log.csv
+  Catatan  : belum setara availability 24 jam; prosedur Task Scheduler ada di
+             06-metrik/Kinerja_Availability.md.
+
+[V-22] Perbaikan CSRF pada AJAX cari barang
+  Temuan   : "Token CSRF tidak valid." muncul saat mengetik di kolom cari barang.
+  Sebab    : token hanya dikirim lewat header X-CSRF-Token; pada browser tertentu header tidak sampai.
+  Tindakan : csrf_token juga dikirim di body POST AJAX (header tetap dipertahankan).
+  Hasil    : POST ?cari_barang=yes dengan token di body -> hasil "Pulpen Hitam" muncul,
+             tanpa pesan "Token CSRF tidak valid". php -l lolos.
