@@ -1,0 +1,90 @@
+EV-LOG-01 - CATATAN EKSEKUSI VERIFIKASI (CLI)
+Tanggal      : 29 November 2026
+Objek        : Aplikasi Toko ATK (direktori toko/)
+Versi        : v1 = commit 8dfcfb8 ; v2 = commit 928a2d1
+Pelaksana    : Integration/System Tester
+Catatan      : Output di bawah adalah ringkasan dari eksekusi nyata pada sesi kerja.
+               Perintah dapat diulang untuk memverifikasi ulang angka.
+
+[V-01] Pemeriksaan sintaks
+  Perintah : php -l login.php ; php -l fungsi/edit/edit.php
+  Hasil    : No syntax errors detected in login.php
+             No syntax errors detected in fungsi/edit/edit.php
+
+[V-02] Verifikasi autentikasi
+  Perintah : query JOIN member + login dengan parameter md5(PHP)
+  Hasil    : pass=admin rows=1
+             pass=salah rows=0
+  Kesimpulan : v1 gagal (FUNCTION toko.md5 does not exist), v2 lolos.
+
+[V-03] Verifikasi checkout (dalam transaksi, di-rollback)
+  Perintah : simulasi INSERT nota + detail_nota memakai data keranjang
+  Hasil    : cart=1 total=4000 bayar=4000
+             nota=TAA2026-11-290001
+             nota_total_setelah_trigger=4000
+             rollback=ok
+             nota_akhir=3 detail_akhir=4 stok BR001=15 (tidak berubah)
+  Kesimpulan : penomoran nota, trigger stok, dan rollback berfungsi.
+
+[V-04] Verifikasi reset keranjang (dalam transaksi, di-rollback)
+  Perintah : DELETE FROM penjualan (tanpa INSERT ke nota)
+  Hasil    : stok_sebelum=15 stok_setelah_hapus_item=15
+             reset_execute=true sisa_keranjang=0
+             nota_tetap=3
+             rollback=ok sisa_keranjang_setelah_rollback=2
+  Kesimpulan : v1 gagal (error 1452 FK constraint), v2 lolos.
+
+[V-05] Verifikasi laporan penjualan
+  Perintah : render index.php?page=laporan (default dan ?cari=ok dengan bln=08, thn=2024)
+  Hasil    : default panjang=15157 fatal=tidak total_terjual=ada
+             cari panjang=14459 fatal=tidak total_terjual=ada
+  Perintah : SELECT detail_nota ... LEFT JOIN nota/barang/kategori/member
+  Hasil    : 6 baris data terbaca, tanpa error 1054 Unknown column.
+  Kesimpulan : v1 gagal (Unknown column 'nota.id_barang'), v2 lolos.
+
+[V-06] Verifikasi unggah foto tanpa file
+  Perintah : POST fungsi/edit/edit.php?gambar=user tanpa $_FILES
+  Hasil    : alert="Ganti foto gagal, silakan pilih foto terlebih dahulu"
+             redirect ke ../../index.php?page=user&error=foto
+             fatal=tidak
+             file foto lama masih ada (d1666e12f2da5278f0251677e26b6572.jpg)
+  Kesimpulan : v1 menampilkan halaman kosong, v2 menampilkan pesan kesalahan.
+
+[V-07] Statistik kode untuk defect density
+  Perintah : hitung seluruh baris file .php di direktori toko/
+  Hasil    : 2106 baris = 2.106 KLOC
+
+[E-01] Bukti browser - pembayaran uang pas
+  File     : bukti perbaikan.pdf (29 Nov 2026, 21:47)
+  Isi      : Total Rp.4.000,- / Bayar Rp.4.000,- / Kembali Rp.0,- / Pulpen Hitam 1
+
+[E-02] Bukti browser - pembayaran dengan kembalian
+  File     : bukti kedua.pdf (29 Nov 2026, 21:53)
+  Isi      : Total Rp.4.000,- / Bayar Rp.5.000,- / Kembali Rp.1.000,-
+
+[E-03] Bukti browser - pembayaran barang lain
+  File     : bukti 3.pdf (29 Nov 2026, 22:06)
+  Isi      : Total Rp.3.500,- / Bayar Rp.5.000,- / Kembali Rp.1.500,- / Pensil Mekanik 1
+
+[V-08] Verifikasi hardening R-08 (whitelist parameter page)
+  Perintah : render index.php?page=user dan index.php?page=../../config
+  Hasil    : page=user -> profil tampil, fatal=tidak
+             page=../../config -> fallback DASHBOARD, profil=tidak, fatal=tidak
+  Kesimpulan : include di luar daftar modul dicegah.
+
+[V-09] Verifikasi hardening R-11 (struk dari session/DB)
+  Perintah : render print.php dengan dan tanpa $_SESSION['struk']
+  Hasil    : dengan session -> No. Nota TAA2026-11-290001, Total 4,000 tampil, fatal=tidak
+             tanpa session -> pesan "Tidak ada transaksi yang siap dicetak", fatal=tidak
+  Kesimpulan : nilai bayar/kembali tidak lagi berasal dari URL.
+
+[V-10] Verifikasi hardening R-12 (logging error)
+  Perintah : require config.php lalu baca ini_get()
+  Hasil    : error_reporting=30719, display_errors=0, log_errors=1
+             error_log=D:\aplikasi atk v1.0\logs\php_error.log (direktori ada)
+  Kesimpulan : error tidak disembunyikan, tetapi tidak ditampilkan ke pengguna.
+
+[E-04] Bukti perbaikan di repository
+  Commit   : dfc0f51 (login), 93e3902 (transaksi/reset/print), 928a2d1 (laporan/foto)
+  Tanggal  : 29 November 2026
+  Catatan  : hardening R-08/R-11/R-12 belum di-commit pada saat verifikasi ini.
