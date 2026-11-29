@@ -162,14 +162,14 @@ if(!empty($_SESSION['admin'])){
 	if(!empty($_GET['jual'])){
 		$id = htmlentities($_POST['id']);
 		$id_barang = htmlentities($_POST['id_barang']);
-		$jumlah = htmlentities($_POST['jumlah']);
+		$jumlah = (int)$_POST['jumlah'];
 		
 		$sql_tampil = "select *from barang where barang.id_barang=?";
 		$row_tampil = $config -> prepare($sql_tampil);
 		$row_tampil -> execute(array($id_barang));
 		$hasil = $row_tampil -> fetch();
 
-		if($hasil['stok'] > $jumlah)
+		if($hasil && $jumlah > 0 && $hasil['stok'] >= $jumlah)
 		{
 			$jual = $hasil['harga_jual'];
 			$total = $jual * $jumlah;

@@ -54,7 +54,6 @@ if(!empty($_SESSION['admin'])){
 		$data1[] = $jumlah;
 		$data1[] = $total;
 		// $data1[] = $tgl;
-		var_dump($data1);
 		$sql1 = 'INSERT INTO penjualan (id_barang,id_member,jumlah,total) VALUES (?,?,?,?)';
 		$row1 = $config -> prepare($sql1);
 		$row1 -> execute($data1);

@@ -20,7 +20,7 @@
 						<p><?php echo $toko['nama_toko'];?></p>
 						<p><?php echo $toko['alamat_toko'];?></p>
 						<p>Tanggal : <?php  echo date("j F Y, G:i");?></p>
-						<p>Kasir : <?php  echo $_GET['nm_member'];?></p>
+						<p>Kasir : <?php echo htmlspecialchars($_GET['nm_member'], ENT_QUOTES, 'UTF-8');?></p>
 					</center>
 					<table class="table table-bordered" style="width:100%;">
 						<tr>
@@ -42,9 +42,9 @@
 						<?php $hasil = $lihat -> jumlah(); ?>
 						Total : Rp.<?php echo number_format($hasil['bayar']);?>,-
 						<br/>
-						Bayar : Rp.<?php echo number_format($_GET['bayar']);?>,-
+						Bayar : Rp.<?php echo number_format((float)$_GET['bayar']);?>,-
 						<br/>
-						Kembali : Rp.<?php echo number_format($_GET['kembali']);?>,-
+						Kembali : Rp.<?php echo number_format((float)$_GET['kembali']);?>,-
 					</div>
 					<div class="clearfix"></div>
 					<center>

@@ -19,22 +19,9 @@ if(!empty($_SESSION['admin'])){
 		echo '<script>window.location="../../index.php?page=barang&&remove=hapus-data"</script>';
 	}
 	if(!empty($_GET['jual'])){
-		
-		$dataI[] = $_GET['brg'];
-		$sqlI = 'select*from barang where id_barang=?';
-		$rowI = $config -> prepare($sqlI);
-		$rowI -> execute($dataI);
-		$hasil = $rowI -> fetch();
-		
-		$jml = $_GET['jml'] + $hasil['stok'];
-		
-		$dataU[] = $jml;
-		$dataU[] = $_GET['brg'];
-		$sqlU = 'UPDATE barang SET stok =? where id_barang=?';
-		$rowU = $config -> prepare($sqlU);
-		$rowU -> execute($dataU);
-		
-		$id = $_GET['id'];
+		// Stok baru dikurangi trigger saat checkout (detail_nota), bukan saat masuk keranjang,
+		// jadi menghapus item keranjang tidak boleh menambah stok.
+		$id = (int)$_GET['id'];
 		$data[] = $id;
 		$sql = 'DELETE FROM penjualan WHERE id_penjualan=?';
 		$row = $config -> prepare($sql);
@@ -42,11 +29,7 @@ if(!empty($_SESSION['admin'])){
 		echo '<script>window.location="../../index.php?page=jual"</script>';
 	}
 	if(!empty($_GET['penjualan'])){
-		
-		$sqlI = 'INSERT INTO nota SELECT * FROM penjualan';
-		$rowI = $config -> prepare($sqlI);
-		$rowI -> execute($dataI);
-		
+		// Reset keranjang: nota sudah dibuat di proses bayar, cukup hapus isi keranjang.
 		$sql = 'DELETE FROM penjualan';
 		$row = $config -> prepare($sql);
 		$row -> execute();

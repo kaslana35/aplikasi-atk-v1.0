@@ -80,7 +80,7 @@
 												<?php foreach($hasil_penjualan  as $isi){;?>
 												<tr>
 													<td><?php echo $no;?></td>
-													<td><?php echo $isi['nama_barang'];?></td>
+													<td><?php echo htmlspecialchars($isi['nama_barang'], ENT_QUOTES, 'UTF-8');?></td>
 													<td>
 														<form method="POST" action="fungsi/edit/edit.php?jual=jual">
 															<input type="number" name="jumlah" value="<?php echo $isi['jumlah'];?>" class="form-control">
@@ -88,7 +88,7 @@
 															<input type="hidden" name="id_barang" value="<?php echo $isi['id_barang'];?>" class="form-control">
 													</td>
 													<td>Rp.<?php echo number_format($isi['total']);?>,-</td>
-													<td><?php echo $isi['nm_member'];?></td>
+													<td><?php echo htmlspecialchars($isi['nm_member'], ENT_QUOTES, 'UTF-8');?></td>
 													<td>
 															<button type="submit" class="btn btn-warning">Update</button>
 														</form>
@@ -101,54 +101,61 @@
 											</tbody>
 									</table>
 									<br/>
-									<?php $hasil = $lihat -> jumlah(); ?>
 									<div id="kasirnya">
 										<table class="table table-stripped">
 											<?php
+											$total = 0;
+											$bayar = 0;
+											$hitung = 0;
 											// proses bayar dan ke nota
-											if(!empty($_GET['nota'] == 'yes')) {
-												$total = $_POST['total'];
-												$bayar = $_POST['bayar'];
-												if(!empty($bayar))
+											if(isset($_GET['nota']) && $_GET['nota'] === 'yes') {
+												$bayar = isset($_POST['bayar']) ? (float)$_POST['bayar'] : 0;
+												$jumlah_dipilih = count($hasil_penjualan);
+												foreach($hasil_penjualan as $isi){
+													$total += (float)$isi['total'];
+												}
+												$hitung = $bayar - $total;
+												if($bayar > 0 && $bayar >= $total && $jumlah_dipilih > 0)
 												{
-													$hitung = $bayar - $total;
-													if($bayar >= $total)
-													{
-														$id_barang = $_POST['id_barang'];
-														$id_member = $_POST['id_member'];
-														$jumlah = $_POST['jumlah'];
-														$total = $_POST['total1'];
-														$tgl_input = $_POST['tgl_input'];
-														$periode = $_POST['periode'];
-														$jumlah_dipilih = count($id_barang);
-														$tgl = $_POST['tanggal'];
+													$tgl = date('j F Y');
+													$periode = date('m-Y');
+													$sql = "SELECT max(id_nota) AS last FROM nota WHERE tanggal_input LIKE ?";
+													$row = $config->prepare($sql);
+													$row->execute(array($tgl.'%'));
+													$hasil = $row->fetch();
+													$date = date('Y-m-d');
+													$lastNoUrut = (int)substr((string)$hasil['last'], 13, 4);
+													$nextNoUrut = $lastNoUrut + 1;
+													$nextNoTransaksi = 'TAA'.$date.sprintf('%04d', $nextNoUrut);
 
-														$sql = "SELECT max(id_nota) AS last FROM nota WHERE tanggal_input LIKE '$tgl%'";
-														$row = $config-> prepare($sql);
-														$row -> execute();
-														$hasil = $row -> fetch();
-														$date = date('Y-m-d');
-														$lastNoTransaksi = $hasil['last'];
-														$lastNoUrut = substr($lastNoTransaksi, 13, 4); 
-														$nextNoUrut = $lastNoUrut + 1;
-
-														$nextNoTransaksi = 'TAA'.$date.sprintf('%04s', $nextNoUrut);
-														$d = array($nextNoTransaksi,$id_member[0],$tgl,$periode);
-														$sql = "INSERT INTO nota (id_nota,id_member,tanggal_input,periode) VALUES(?,?,?,?)";
+													$config->beginTransaction();
+													try{
+														$d = array($nextNoTransaksi, $hasil_penjualan[0]['id_member'], 0, $tgl, $periode);
+														$sql = "INSERT INTO nota (id_nota,id_member,total,tanggal_input,periode) VALUES(?,?,?,?,?)";
 														$row = $config->prepare($sql);
-														$row->execute($d) or die(print_r($row->errorInfo(), true));
-														
-														for($x=0;$x<$jumlah_dipilih;$x++){
-
-															$e = array($id_barang[$x],$nextNoTransaksi,$jumlah[$x],$total[$x]);
-															$sql = "INSERT INTO detail_nota (id_barang,id_nota,jumlah,total) VALUES(?,?,?,?)";
-															$row = $config->prepare($sql);
-															$row->execute($e) or die(print_r($row->errorInfo(), true));
+														if(!$row->execute($d)){
+															throw new Exception('Gagal menyimpan nota');
 														}
+														$sql = "INSERT INTO detail_nota (id_barang,id_nota,jumlah,total) VALUES(?,?,?,?)";
+														$row = $config->prepare($sql);
+														for($x=0; $x<$jumlah_dipilih; $x++){
+															$item = $hasil_penjualan[$x];
+															$e = array($item['id_barang'], $nextNoTransaksi, $item['jumlah'], $item['total']);
+															if(!$row->execute($e)){
+																throw new Exception('Gagal menyimpan detail nota');
+															}
+														}
+														$config->commit();
 														echo '<script>alert("Belanjaan Berhasil Di Bayar !");</script>';
-													}else{
-														echo '<script>alert("Uang Kurang ! Rp.'.$hitung.'");</script>';
+													}catch(Exception $e){
+														if($config->inTransaction()){
+															$config->rollBack();
+														}
+														error_log($e->getMessage());
+														echo '<script>alert("Transaksi gagal, silakan coba lagi.");</script>';
 													}
+												}else{
+													echo '<script>alert("Uang Kurang ! Rp.'.($total - $bayar).'");</script>';
 												}
 											}
 											?>
@@ -165,14 +172,14 @@
 
 												<tr>
 													<td>Total Semua  </td>
-													<td><input type="text" class="form-control" name="total" value="<?php echo $total_bayar;?>"></td>
+													<td><input type="text" class="form-control" name="total" value="<?php echo $total_bayar;?>" readonly></td>
 												
 													<td>Bayar  </td>
 													<td><input type="text" class="form-control" name="bayar" value="<?php echo $bayar;?>"></td>
 													<td><button class="btn btn-success"><i class="fa fa-shopping-cart"></i> Bayar</button>
-													<?php  if(!empty($_GET['nota'] == 'yes')) {?>
+													<?php if(isset($_GET['nota']) && $_GET['nota'] === 'yes') {?>
 													 <a class="btn btn-danger" href="fungsi/hapus/hapus.php?penjualan=jual">
-														<b>RESET</b></a></td><?php }?></td>
+														<b>RESET</b></a><?php }?></td>
 												</tr>
 											</form>
 											<tr>
@@ -180,8 +187,7 @@
 												<td><input type="text" class="form-control" value="<?php echo $hitung;?>"></td>
 												<td></td>
 												<td>
-													<a href="print.php?nm_member=<?php echo $_SESSION['admin']['nm_member'];?>
-													&bayar=<?php echo $bayar;?>&kembali=<?php echo $hitung;?>" target="_blank">
+													<a href="print.php?nm_member=<?php echo urlencode($_SESSION['admin']['nm_member']);?>&bayar=<?php echo $bayar;?>&kembali=<?php echo $hitung;?>" target="_blank">
 													<button class="btn btn-default">
 														<i class="fa fa-print"></i> Print Untuk Bukti Pembayaran
 													</button></a>
