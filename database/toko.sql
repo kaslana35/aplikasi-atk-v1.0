@@ -80,15 +80,10 @@ INSERT INTO `detail_nota` (`id`, `id_barang`, `id_nota`, `jumlah`, `total`) VALU
 --
 DELIMITER $$
 CREATE TRIGGER `ubahStok` AFTER INSERT ON `detail_nota` FOR EACH ROW BEGIN
-UPDATE barang
- SET stok = stok - NEW.jumlah
- WHERE
- id_barang = NEW.id_barang;
  UPDATE nota
  SET total = total + NEW.total
  WHERE
  id_nota = NEW.id_nota;
- 
  END
 $$
 DELIMITER ;

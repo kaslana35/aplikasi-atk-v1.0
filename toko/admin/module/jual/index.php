@@ -108,63 +108,24 @@
 											$total = 0;
 											$bayar = 0;
 											$hitung = 0;
-											// proses bayar dan ke nota
+											// proses bayar dan ke nota (R-09/R-10)
 											if(isset($_GET['nota']) && $_GET['nota'] === 'yes') {
+												require 'fungsi/checkout.php';
 												$bayar = isset($_POST['bayar']) ? (float)$_POST['bayar'] : 0;
-												$jumlah_dipilih = count($hasil_penjualan);
-												foreach($hasil_penjualan as $isi){
-													$total += (float)$isi['total'];
+												$checkout = proses_checkout($config, $hasil_penjualan, $bayar);
+												$total = $checkout['total'];
+												$bayar = $checkout['bayar'];
+												$hitung = $checkout['kembali'];
+												if($checkout['success']){
+													// R-11: data struk disimpan di session, tidak dikirim lewat URL
+													$_SESSION['struk'] = array(
+														'id_nota' => $checkout['id_nota'],
+														'nm_member' => $_SESSION['admin']['nm_member'],
+														'bayar' => $bayar,
+														'kembali' => $hitung
+													);
 												}
-												$hitung = $bayar - $total;
-												if($bayar > 0 && $bayar >= $total && $jumlah_dipilih > 0)
-												{
-													$tgl = date('j F Y');
-													$periode = date('m-Y');
-													$sql = "SELECT max(id_nota) AS last FROM nota WHERE tanggal_input LIKE ?";
-													$row = $config->prepare($sql);
-													$row->execute(array($tgl.'%'));
-													$hasil = $row->fetch();
-													$date = date('Y-m-d');
-													$lastNoUrut = (int)substr((string)$hasil['last'], 13, 4);
-													$nextNoUrut = $lastNoUrut + 1;
-													$nextNoTransaksi = 'TAA'.$date.sprintf('%04d', $nextNoUrut);
-
-													$config->beginTransaction();
-													try{
-														$d = array($nextNoTransaksi, $hasil_penjualan[0]['id_member'], 0, $tgl, $periode);
-														$sql = "INSERT INTO nota (id_nota,id_member,total,tanggal_input,periode) VALUES(?,?,?,?,?)";
-														$row = $config->prepare($sql);
-														if(!$row->execute($d)){
-															throw new Exception('Gagal menyimpan nota');
-														}
-														$sql = "INSERT INTO detail_nota (id_barang,id_nota,jumlah,total) VALUES(?,?,?,?)";
-														$row = $config->prepare($sql);
-														for($x=0; $x<$jumlah_dipilih; $x++){
-															$item = $hasil_penjualan[$x];
-															$e = array($item['id_barang'], $nextNoTransaksi, $item['jumlah'], $item['total']);
-															if(!$row->execute($e)){
-																throw new Exception('Gagal menyimpan detail nota');
-															}
-														}
-														$config->commit();
-														// R-11: data struk disimpan di session, tidak dikirim lewat URL
-														$_SESSION['struk'] = array(
-															'id_nota' => $nextNoTransaksi,
-															'nm_member' => $_SESSION['admin']['nm_member'],
-															'bayar' => $bayar,
-															'kembali' => $hitung
-														);
-														echo '<script>alert("Belanjaan Berhasil Di Bayar !");</script>';
-													}catch(Exception $e){
-														if($config->inTransaction()){
-															$config->rollBack();
-														}
-														error_log($e->getMessage());
-														echo '<script>alert("Transaksi gagal, silakan coba lagi.");</script>';
-													}
-												}else{
-													echo '<script>alert("Uang Kurang ! Rp.'.($total - $bayar).'");</script>';
-												}
+												echo '<script>alert('.json_encode($checkout['message']).');</script>';
 											}
 											?>
 											<form method="POST" action="index.php?page=jual&nota=yes#kasirnya">
@@ -224,7 +185,7 @@ $(document).ready(function(){
 		$.ajax({
 		type: "POST",
 		url: "fungsi/edit/edit.php?cari_barang=yes",
-		data:'keyword='+$(this).val(),
+		data:{keyword:$(this).val(), csrf_token:'<?php echo csrf_token(); ?>'},
 		beforeSend: function(){
             $("#hasil_cari").hide();
 			$("#tunggu").html('<p style="color:green"><blink>tunggu sebentar</blink></p>');

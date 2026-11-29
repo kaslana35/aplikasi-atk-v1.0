@@ -41,6 +41,10 @@ ini_set('error_log', $log_dir.'/php_error.log');
 			: (isset($_SERVER['HTTP_X_CSRF_TOKEN']) ? $_SERVER['HTTP_X_CSRF_TOKEN'] : '');
 		return is_string($token) && isset($_SESSION['csrf_token']) && hash_equals($_SESSION['csrf_token'], $token);
 	}
+	function modul_diizinkan($page){
+		$daftar = array('barang','kategori','user','jual','laporan','pengaturan');
+		return in_array($page, $daftar, true);
+	}
 
 	$view = 'fungsi/view/view.php'; // direktori fungsi select data
 ?>
