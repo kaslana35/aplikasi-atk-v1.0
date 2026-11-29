@@ -6,12 +6,13 @@
 
 		$user = strip_tags($_POST['user']);
 		$pass = strip_tags($_POST['pass']);
+		$passHash = md5($pass);
 
 		$sql = 'select member.*, login.user, login.pass
 				from member inner join login on member.id_member = login.id_member
-				where user =? and pass = md5(?)';
+				where user =? and pass = ?';
 		$row = $config->prepare($sql);
-		$row -> execute(array($user,$pass));
+		$row -> execute(array($user,$passHash));
 		$jum = $row -> rowCount();
 		if($jum > 0){
 			$hasil = $row -> fetch();

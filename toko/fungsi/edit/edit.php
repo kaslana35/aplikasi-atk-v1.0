@@ -151,9 +151,9 @@ if(!empty($_SESSION['admin'])){
 		$pass = htmlentities($_POST['pass']);
 		
 		$data[] = $user;
-		$data[] = $pass;
+		$data[] = md5($pass);
 		$data[] = $id;
-		$sql = 'UPDATE login SET user=?,pass=md5(?) WHERE id_member=?';
+		$sql = 'UPDATE login SET user=?,pass=? WHERE id_member=?';
 		$row = $config -> prepare($sql);
 		$row -> execute($data);
 		echo '<script>window.location="../../index.php?page=user&success=edit-data"</script>';
