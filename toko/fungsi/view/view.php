@@ -141,11 +141,16 @@
 			}
 
 			function jual(){
-				$sql ="SELECT nota.* , barang.id_barang, barang.nama_barang, member.id_member,
-						member.nm_member from nota 
-					   left join barang on barang.id_barang=nota.id_barang 
-					   left join member on member.id_member=nota.id_member 
-					   ORDER BY id_nota DESC";
+				// nota tidak punya id_barang: tiap barang tersimpan di detail_nota
+				$sql ="SELECT detail_nota.id_barang, detail_nota.id_nota, detail_nota.jumlah,
+						detail_nota.total, barang.nama_barang, kategori.nama_kategori,
+						member.nm_member, nota.tanggal_input
+						from detail_nota
+						left join nota on detail_nota.id_nota=nota.id_nota
+						left join barang on detail_nota.id_barang=barang.id_barang
+						left join kategori on kategori.id_kategori=barang.id_kategori
+						left join member on member.id_member=nota.id_member
+						ORDER BY nota.tanggal_input DESC, detail_nota.id_nota DESC";
 				$row = $this-> db -> prepare($sql);
 				$row -> execute();
 				$hasil = $row -> fetchAll();

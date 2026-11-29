@@ -19,6 +19,11 @@
 							<p>Edit Data Berhasil !</p>
 						</div>
 						<?php }?>
+						<?php if(isset($_GET['error'])){?>
+						<div class="alert alert-danger">
+							<p>Ganti foto gagal. Silakan pilih file foto terlebih dahulu.</p>
+						</div>
+						<?php }?>
 						<?php if(isset($_GET['remove'])){?>
 						<div class="alert alert-danger">
 							<p>Hapus Data Berhasil !</p>
@@ -29,11 +34,11 @@
 									<div class="panel-heading">
 									</div>
 									<div class="panel-body">
-										<center><img src="assets/img/user/<?php echo $hasil['gambar'];?>"  alt="#" style="width:200px;border:4px solid #ddd;"/></center>			
+										<center><img src="assets/img/user/<?php echo htmlspecialchars($hasil['gambar'], ENT_QUOTES, 'UTF-8');?>"  alt="#" style="width:200px;border:4px solid #ddd;"/></center>			
 									</div>
 									<div class="panel-footer">
 										<form method="POST" action="fungsi/edit/edit.php?gambar=user" enctype="multipart/form-data">
-											<input type="file" accept="image/*" name="foto">
+											<input type="file" accept="image/*" name="foto" required>
 											<input type="hidden" value="<?php echo $hasil['gambar'];?>" name="foto2">
 											<input type="hidden"  name="id" value="<?php echo $hasil['id_member'];?>">
 											<span class="pull-right">

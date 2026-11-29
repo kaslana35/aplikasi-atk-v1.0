@@ -83,45 +83,38 @@ if(!empty($_SESSION['admin'])){
 	}
 
 	if(!empty($_GET['gambar'])){
-		$id = htmlentities($_POST['id']);
+		$id = (int)$_POST['id'];
 		set_time_limit(0);
 		$allowedImageType = array("image/gif",   "image/JPG",   "image/jpeg",   "image/pjpeg",   "image/png",   "image/x-png"  );
-		
-		if ($_FILES['foto']["error"] > 0) {
-			$output['error']= "Error in File";
+		$gagal = '<script>alert("Ganti foto gagal, silakan pilih foto terlebih dahulu.");window.location="../../index.php?page=user&error=foto"</script>';
+
+		if (!isset($_FILES['foto']) || $_FILES['foto']['error'] === UPLOAD_ERR_NO_FILE) {
+			echo $gagal;
+		} elseif ($_FILES['foto']['error'] !== UPLOAD_ERR_OK) {
+			echo $gagal;
 		} elseif (!in_array($_FILES['foto']["type"], $allowedImageType)) {
-			echo "You can only upload JPG, PNG and GIF file";
-			echo "<font face='Verdana' size='2' ><BR><BR><BR>
-					<a href='../../index.php?page=user'>Back to upform</a><BR>";
-
-		}elseif (round($_FILES['foto']["size"] / 1024) > 4096) {
-			echo "WARNING !!! Besar Gambar Tidak Boleh Lebih Dari 4 MB";
-			echo "<font face='Verdana' size='2' ><BR><BR><BR>
-					<a href='../../index.php?page=user'>Back to upform</a><BR>";
-
+			echo $gagal;
+		} elseif (round($_FILES['foto']["size"] / 1024) > 4096) {
+			echo '<script>alert("Ukuran foto maksimal 4 MB.");window.location="../../index.php?page=user&error=foto"</script>';
 		}else{
 			$target_path = '../../assets/img/user/';
-			$target_path = $target_path . basename( $_FILES['foto']['name']); 
-			if (file_exists("$target_path")){ 
-				echo "<font face='Verdana' size='2' >Ini Terjadi Karena Telah Masuk Nama File Yang Sama,
-				<br> Silahkan Rename File terlebih dahulu<br>";
-
-			echo "<font face='Verdana' size='2' ><BR><BR><BR>
-					<a href='../../index.php?page=user'>Back to upform</a><BR>";
-
-				}elseif(move_uploaded_file($_FILES['foto']['tmp_name'], $target_path)){
-					//post foto lama
-				$foto2 = $_POST['foto2'];
-				//remove foto di direktori
-				unlink('../../assets/img/user/'.$foto2.'');
-				//input foto
-				$id = $_POST['id'];
-				$data[] = $_FILES['foto']['name'];
-				$data[] = $id;
+			$nama_foto = basename($_FILES['foto']['name']);
+			$target_path .= $nama_foto;
+			if (file_exists($target_path)){
+				echo '<script>alert("Nama file foto sudah ada, silakan rename dulu.");window.location="../../index.php?page=user&error=foto"</script>';
+			}elseif(move_uploaded_file($_FILES['foto']['tmp_name'], $target_path)){
+				// hapus foto lama hanya kalau file memang ada (batasi ke nama file)
+				$foto2 = basename($_POST['foto2']);
+				if($foto2 !== '' && file_exists('../../assets/img/user/'.$foto2)){
+					unlink('../../assets/img/user/'.$foto2);
+				}
+				$data = array($nama_foto, $id);
 				$sql = 'UPDATE member SET gambar=?  WHERE member.id_member=?';
 				$row = $config -> prepare($sql);
 				$row -> execute($data);
 				echo '<script>window.location="../../index.php?page=user&success=edit-data"</script>';
+			}else{
+				echo $gagal;
 			}
 		}
 	}

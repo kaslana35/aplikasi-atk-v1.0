@@ -13,8 +13,8 @@
 							<!--<a  style="padding-left:2pc;" href="fungsi/hapus/hapus.php?laporan=jual" onclick="javascript:return confirm('Data Laporan akan di Hapus ?');">
 								<button class="btn btn-danger">RESET</button>
 							</a>-->
-							<?php if(!empty($_GET['cari'])){
-								echo 'Periode Bulan ke - '.$_POST['bln'].' Tahun '.$_POST['thn'];
+							<?php if(!empty($_GET['cari']) && isset($_POST['bln'], $_POST['thn'])){
+								echo 'Periode Bulan ke - '.htmlspecialchars($_POST['bln'], ENT_QUOTES, 'UTF-8').' Tahun '.htmlspecialchars($_POST['thn'], ENT_QUOTES, 'UTF-8');
 							}
 							?>
 						</h3>
@@ -94,7 +94,7 @@
 								</thead>
 								<tbody>
 									<?php 
-										$periode = $_POST['bln'].'-'.$_POST['thn'];
+										$periode = isset($_POST['bln'], $_POST['thn']) ? $_POST['bln'].'-'.$_POST['thn'] : '';
 										$no=1; 
 										$jumlah = 0;
 										$bayar = 0;
@@ -105,23 +105,23 @@
 									?>
 									<tr>
 										<td><?php echo $no;?></td>
-										<td><?php echo $isi['id_barang'];?></td>
-										<td><?php echo $isi['id_nota'];?></td>
-										<td><?php echo $isi['nama_barang'];?></td>
-										<td><?php echo $isi['nama_kategori'];?></td>
+										<td><?php echo htmlspecialchars($isi['id_barang'], ENT_QUOTES, 'UTF-8');?></td>
+										<td><?php echo htmlspecialchars($isi['id_nota'], ENT_QUOTES, 'UTF-8');?></td>
+										<td><?php echo htmlspecialchars($isi['nama_barang'], ENT_QUOTES, 'UTF-8');?></td>
+										<td><?php echo htmlspecialchars($isi['nama_kategori'], ENT_QUOTES, 'UTF-8');?></td>
 										<td><?php echo $isi['jumlah'];?> </td>
 										<td>Rp.<?php echo number_format($isi['total']);?>,-</td>
-										<td><?php echo $isi['nm_member'];?></td>
-										<td><?php echo $isi['tanggal_input'];?></td>
+										<td><?php echo htmlspecialchars($isi['nm_member'], ENT_QUOTES, 'UTF-8');?></td>
+										<td><?php echo htmlspecialchars($isi['tanggal_input'], ENT_QUOTES, 'UTF-8');?></td>
 									</tr>
 									<?php $no++; }?>
-									<?php $hasil = $lihat -> jumlah_nota(); ?>
+
 								</tbody>
 								<tfoot>
 									<tr>
-										<th colspan="3">Total Terjual</td>
-										<th><?php echo $jumlah;?></td>
-										<th>Rp.<?php echo number_format($bayar);?>,-</td>
+										<th colspan="5">Total Terjual</th>
+										<th><?php echo $jumlah;?></th>
+										<th>Rp.<?php echo number_format($bayar);?>,-</th>
 										<th colspan="2" style="background:#ddd"></th>
 									</tr>
 								</tfoot>
@@ -153,21 +153,21 @@
 									?>
 									<tr>
 										<td><?php echo $no;?></td>
-										<td><?php echo $isi['id_barang'];?></td>
-										<td><?php echo $isi['nama_barang'];?></td>
+										<td><?php echo htmlspecialchars($isi['id_barang'], ENT_QUOTES, 'UTF-8');?></td>
+										<td><?php echo htmlspecialchars($isi['nama_barang'], ENT_QUOTES, 'UTF-8');?></td>
 										<td><?php echo $isi['jumlah'];?> </td>
 										<td>Rp.<?php echo number_format($isi['total']);?>,-</td>
-										<td><?php echo $isi['nm_member'];?></td>
-										<td><?php echo $isi['tanggal_input'];?></td>
+										<td><?php echo htmlspecialchars($isi['nm_member'], ENT_QUOTES, 'UTF-8');?></td>
+										<td><?php echo htmlspecialchars($isi['tanggal_input'], ENT_QUOTES, 'UTF-8');?></td>
 									</tr>
 									<?php $no++; }?>
-									<?php $hasil = $lihat -> jumlah_nota(); ?>
+
 								</tbody>
 								<tfoot>
 									<tr>
-										<th colspan="3">Total Terjual</td>
-										<th><?php echo $jumlah;?></td>
-										<th>Rp.<?php echo number_format($bayar);?>,-</td>
+										<th colspan="3">Total Terjual</th>
+										<th><?php echo $jumlah;?></th>
+										<th>Rp.<?php echo number_format($bayar);?>,-</th>
 										<th colspan="2" style="background:#ddd"></th>
 									</tr>
 								</tfoot>
