@@ -1,0 +1,18 @@
+# Runtime log (hasil error_log dari config.php)
+/logs/
+toko/logs/
+*.log
+
+# File lokal / editor
+.env
+.env.local
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.tmp
+
+# Dependensi & build (kalau nanti dipakai)
+vendor/
+node_modules/
+dist/
