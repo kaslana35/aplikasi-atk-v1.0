@@ -124,7 +124,7 @@ INSERT INTO `kategori` (`id_kategori`, `nama_kategori`, `tgl_input`) VALUES
 CREATE TABLE `login` (
   `id_login` int NOT NULL,
   `user` varchar(255) NOT NULL,
-  `pass` char(32) NOT NULL,
+  `pass` varchar(255) NOT NULL,
   `id_member` int NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 

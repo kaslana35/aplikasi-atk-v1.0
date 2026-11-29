@@ -4,6 +4,9 @@
 
 		 if(!empty($_SESSION['admin'])){
 			require 'config.php';
+			if($_SERVER['REQUEST_METHOD'] === 'POST' && !csrf_check()){
+				die('Token CSRF tidak valid.');
+			}
 			include $view;
 			$lihat = new view($config);
 			$toko = $lihat -> toko();

@@ -1,21 +1,37 @@
 <?php
 	@ob_start();
 	session_start();
+	require 'config.php';
 	if(isset($_POST['proses'])){
-		require 'config.php';
+		if(!csrf_check()){
+			die('Token CSRF tidak valid.');
+		}
 
 		$user = strip_tags($_POST['user']);
-		$pass = strip_tags($_POST['pass']);
-		$passHash = md5($pass);
+		$pass = $_POST['pass'];
 
-		$sql = 'select member.*, login.user, login.pass
+		$sql = 'select member.*, login.id_login, login.user, login.pass
 				from member inner join login on member.id_member = login.id_member
-				where user =? and pass = ?';
+				where user =?';
 		$row = $config->prepare($sql);
-		$row -> execute(array($user,$passHash));
-		$jum = $row -> rowCount();
-		if($jum > 0){
-			$hasil = $row -> fetch();
+		$row -> execute(array($user));
+		$hasil = $row -> fetch();
+
+		$valid = false;
+		if($hasil){
+			if(password_verify($pass, $hasil['pass'])){
+				$valid = true;
+			}elseif(hash_equals($hasil['pass'], md5($pass))){
+				// upgrade otomatis hash MD5 lama ke password_hash
+				$valid = true;
+				$upgrade = $config->prepare('UPDATE login SET pass=? WHERE id_login=?');
+				$upgrade -> execute(array(password_hash($pass, PASSWORD_DEFAULT), $hasil['id_login']));
+				$hasil['pass'] = 'password_hash';
+			}
+		}
+
+		if($valid){
+			unset($hasil['pass']);
 			$_SESSION['admin'] = $hasil;
 			echo '<script>alert("Login Sukses");window.location="index.php"</script>';
 		}else{
@@ -60,6 +76,7 @@
 	  <div id="login-page" style="padding-top:3pc;" >
 	  	<div class="container" >
 		      <form class="form-login" method="POST" >
+		        <?php echo csrf_input(); ?>
 		        <h2 class="form-login-heading" style="background-color:#3399ff; color:black">Aplikasi Kasir
 				<center><img src="assets/img/001-stationery.png" height="50" widht = "50" alt="Logo"></center>
 </h2>

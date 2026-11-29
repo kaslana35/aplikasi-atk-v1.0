@@ -1,0 +1,77 @@
+/*
+ * style-responsive.css
+ * Aturan responsif tambahan untuk template Toko ATK.
+ * File ini sebelumnya direferensikan oleh login.php dan admin/template/header.php
+ * tetapi tidak ikut ter-copy, sehingga menghasilkan 404.
+ */
+
+@media (max-width: 991px) {
+    #sidebar {
+        width: 180px;
+    }
+    #main-content {
+        margin-left: 180px;
+    }
+    .main-chart {
+        padding: 10px;
+    }
+    .table-responsive {
+        overflow-x: auto;
+    }
+    #example1,
+    #example1 table {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 767px) {
+    #sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+    }
+    #main-content {
+        margin-left: 0;
+    }
+    .sidebar-toggle-box {
+        display: inline-block;
+    }
+    .header,
+    .footer {
+        padding: 0 10px;
+    }
+    #login-page .container {
+        padding: 0 15px;
+    }
+    .panel-body {
+        padding: 10px;
+    }
+    .table {
+        font-size: 12px;
+    }
+    input.form-control,
+    select.form-control {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-chart h3 {
+        font-size: 18px;
+    }
+    .btn {
+        margin-bottom: 5px;
+    }
+}
+
+@media print {
+    #sidebar,
+    .header,
+    .footer,
+    .sidebar-toggle-box {
+        display: none !important;
+    }
+    #main-content {
+        margin-left: 0 !important;
+    }
+}

@@ -10,17 +10,36 @@ if(!is_dir($log_dir)){
 }
 ini_set('error_log', $log_dir.'/php_error.log');
 
-	// sesuaikan dengan server anda
-	$host 	= 'localhost'; // host server
-	$user 	= 'root';  // username server
-	$pass 	= ''; // password server, kalau pakai xampp kosongin saja
-	$dbname = 'toko'; // nama database anda
+	// R-07: kredensial dibaca dari environment; fallback untuk lingkungan lokal
+	$host 	= getenv('DB_HOST') ?: 'localhost';
+	$user 	= getenv('DB_USER') ?: 'root';
+	$pass 	= getenv('DB_PASS') !== false ? getenv('DB_PASS') : '';
+	$dbname = getenv('DB_NAME') ?: 'toko';
 
 	try{
 		$config = new PDO("mysql:host=$host;dbname=$dbname;", $user,$pass);
 		//echo 'sukses';
 	}catch(PDOException $e){
 		echo 'KONEKSI GAGAL' .$e -> getMessage();
+	}
+
+	// R-05: token CSRF untuk seluruh form POST
+	if(session_status() === PHP_SESSION_NONE){
+		session_start();
+	}
+	function csrf_token(){
+		if(empty($_SESSION['csrf_token'])){
+			$_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+		}
+		return $_SESSION['csrf_token'];
+	}
+	function csrf_input(){
+		return '<input type="hidden" name="csrf_token" value="'.csrf_token().'">';
+	}
+	function csrf_check(){
+		$token = isset($_POST['csrf_token']) ? $_POST['csrf_token']
+			: (isset($_SERVER['HTTP_X_CSRF_TOKEN']) ? $_SERVER['HTTP_X_CSRF_TOKEN'] : '');
+		return is_string($token) && isset($_SESSION['csrf_token']) && hash_equals($_SESSION['csrf_token'], $token);
 	}
 
 	$view = 'fungsi/view/view.php'; // direktori fungsi select data

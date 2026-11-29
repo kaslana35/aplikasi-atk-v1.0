@@ -1,0 +1,39 @@
+/* Gaya minimal untuk notifikasi gritter (pengganti file tema yang hilang). */
+#gritter-wrapper {
+    position: fixed;
+    top: 70px;
+    right: 15px;
+    width: 300px;
+    z-index: 10000;
+}
+.gritter-item-wrapper {
+    margin-bottom: 10px;
+}
+.gritter-item {
+    background: #424a5d;
+    color: #fff;
+    border-radius: 4px;
+    padding: 10px 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.3);
+    font-size: 12px;
+}
+.gritter-item h4 {
+    margin: 0 0 4px;
+    font-size: 14px;
+    font-weight: bold;
+}
+.gritter-item p {
+    margin: 0;
+}
+.gritter-image {
+    float: left;
+    width: 32px;
+    height: 32px;
+    margin-right: 8px;
+}
+.gritter-withoutimage {
+    overflow: hidden;
+}
+.gritter-clear {
+    clear: both;
+}

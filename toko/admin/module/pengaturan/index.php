@@ -27,7 +27,8 @@
 								</tr>
 							</thead>
 							<tbody>
-								<form method="post" action="fungsi/edit/edit.php?pengaturan=ubah">		
+								<form method="post" action="fungsi/edit/edit.php?pengaturan=ubah">
+								<?php echo csrf_input(); ?>
 								<tr>
 									<td><input class="form-control" name="namatoko" value="<?php echo $toko['nama_toko'];?>" placeholder="Nama Toko"></td>
 									<td><input class="form-control" name="alamat" value="<?php echo $toko['alamat_toko'];?>" placeholder="Alamat Toko"></td>

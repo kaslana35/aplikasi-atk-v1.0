@@ -83,6 +83,7 @@
 													<td><?php echo htmlspecialchars($isi['nama_barang'], ENT_QUOTES, 'UTF-8');?></td>
 													<td>
 														<form method="POST" action="fungsi/edit/edit.php?jual=jual">
+															<?php echo csrf_input(); ?>
 															<input type="number" name="jumlah" value="<?php echo $isi['jumlah'];?>" class="form-control">
 															<input type="hidden" name="id" value="<?php echo $isi['id_penjualan'];?>" class="form-control">
 															<input type="hidden" name="id_barang" value="<?php echo $isi['id_barang'];?>" class="form-control">
@@ -167,6 +168,7 @@
 											}
 											?>
 											<form method="POST" action="index.php?page=jual&nota=yes#kasirnya">
+												<?php echo csrf_input(); ?>
 
 												<?php foreach($hasil_penjualan as $isi){;?>
 													<input type="hidden" name="id_barang[]" value="<?php echo $isi['id_barang'];?>">
@@ -215,7 +217,8 @@
 	
 
 <script>
-// AJAX call for autocomplete 
+// AJAX call for autocomplete
+$.ajaxSetup({ headers: { 'X-CSRF-Token': '<?php echo csrf_token(); ?>' } });
 $(document).ready(function(){
 	$("#cari").change(function(){
 		$.ajax({

@@ -38,6 +38,7 @@
 									</div>
 									<div class="panel-footer">
 										<form method="POST" action="fungsi/edit/edit.php?gambar=user" enctype="multipart/form-data">
+											<?php echo csrf_input(); ?>
 											<input type="file" accept="image/*" name="foto" required>
 											<input type="hidden" value="<?php echo $hasil['gambar'];?>" name="foto2">
 											<input type="hidden"  name="id" value="<?php echo $hasil['id_member'];?>">
@@ -58,6 +59,7 @@
 									<div class="panel-body">
 										<div class="box-content">
 											<form class="form-horizontal" method="POST" action="fungsi/edit/edit.php?profil=edit" enctype="multipart/form-data">
+												<?php echo csrf_input(); ?>
 												<fieldset>
 													<div class="control-group">
 														<label class="control-label" for="typeahead">Nama </label>
@@ -120,6 +122,7 @@
 									<div class="panel-body">
 										<div class="box-content">
 											 <form class="form-horizontal" method="POST" action="fungsi/edit/edit.php?pass=ganti-pas">
+												<?php echo csrf_input(); ?>
 												
 												<fieldset>
 													<div class="control-group">

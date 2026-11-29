@@ -78,6 +78,7 @@
 											
 											<?php if($isi['stok'] <=  '3'){?>
 												<form method="POST" action="fungsi/edit/edit.php?stok=edit">
+													<?php echo csrf_input(); ?>
 													<input type="text" name="restok" class="form-control">
 													<input type="hidden" name="id" value="<?php echo $isi['id_barang'];?>" class="form-control">
 													<button class="btn btn-primary">
@@ -123,6 +124,7 @@
 									<h4 class="modal-title"><i class="fa fa-plus"></i> Tambah Barang</h4>
 								</div>										
 								<form action="fungsi/tambah/tambah.php?barang=tambah" method="POST">
+									<?php echo csrf_input(); ?>
 									<div class="modal-body">
 								
 										<table class="table table-striped bordered">

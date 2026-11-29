@@ -2,6 +2,9 @@
 session_start();
 if(!empty($_SESSION['admin'])){
 	require '../../config.php';
+	if($_SERVER['REQUEST_METHOD'] === 'POST' && !csrf_check()){
+		die('Token CSRF tidak valid.');
+	}
 	if(!empty($_GET['pengaturan'])){
 		$nama= htmlentities($_POST['namatoko']);
 		$alamat = htmlentities($_POST['alamat']);
@@ -85,36 +88,42 @@ if(!empty($_SESSION['admin'])){
 	if(!empty($_GET['gambar'])){
 		$id = (int)$_POST['id'];
 		set_time_limit(0);
-		$allowedImageType = array("image/gif",   "image/JPG",   "image/jpeg",   "image/pjpeg",   "image/png",   "image/x-png"  );
-		$gagal = '<script>alert("Ganti foto gagal, silakan pilih foto terlebih dahulu.");window.location="../../index.php?page=user&error=foto"</script>';
+		$allowedImageType = array("image/gif", "image/jpeg", "image/png", "image/webp");
+		$allowedExtension = array("gif", "jpg", "jpeg", "png", "webp");
+		$gagal = '<script>alert("Ganti foto gagal, silakan pilih file gambar yang valid.");window.location="../../index.php?page=user&error=foto"</script>';
 
 		if (!isset($_FILES['foto']) || $_FILES['foto']['error'] === UPLOAD_ERR_NO_FILE) {
 			echo $gagal;
 		} elseif ($_FILES['foto']['error'] !== UPLOAD_ERR_OK) {
 			echo $gagal;
-		} elseif (!in_array($_FILES['foto']["type"], $allowedImageType)) {
-			echo $gagal;
 		} elseif (round($_FILES['foto']["size"] / 1024) > 4096) {
 			echo '<script>alert("Ukuran foto maksimal 4 MB.");window.location="../../index.php?page=user&error=foto"</script>';
 		}else{
-			$target_path = '../../assets/img/user/';
-			$nama_foto = basename($_FILES['foto']['name']);
-			$target_path .= $nama_foto;
-			if (file_exists($target_path)){
-				echo '<script>alert("Nama file foto sudah ada, silakan rename dulu.");window.location="../../index.php?page=user&error=foto"</script>';
-			}elseif(move_uploaded_file($_FILES['foto']['tmp_name'], $target_path)){
-				// hapus foto lama hanya kalau file memang ada (batasi ke nama file)
-				$foto2 = basename($_POST['foto2']);
-				if($foto2 !== '' && file_exists('../../assets/img/user/'.$foto2)){
-					unlink('../../assets/img/user/'.$foto2);
-				}
-				$data = array($nama_foto, $id);
-				$sql = 'UPDATE member SET gambar=?  WHERE member.id_member=?';
-				$row = $config -> prepare($sql);
-				$row -> execute($data);
-				echo '<script>window.location="../../index.php?page=user&success=edit-data"</script>';
-			}else{
+			// R-04: validasi MIME dari isi file, bukan dari $_FILES['type'] yang dikirim klien
+			$mime = function_exists('mime_content_type') ? mime_content_type($_FILES['foto']['tmp_name']) : '';
+			$ekstensi = strtolower(pathinfo($_FILES['foto']['name'], PATHINFO_EXTENSION));
+			if(!in_array($mime, $allowedImageType, true) || !in_array($ekstensi, $allowedExtension, true)
+				|| @getimagesize($_FILES['foto']['tmp_name']) === false){
 				echo $gagal;
+			}else{
+				$target_path = '../../assets/img/user/';
+				do {
+					$nama_foto = bin2hex(random_bytes(12)).'.'.$ekstensi;
+				} while (file_exists($target_path.$nama_foto));
+				if(move_uploaded_file($_FILES['foto']['tmp_name'], $target_path.$nama_foto)){
+					// hapus foto lama hanya kalau file memang ada (batasi ke nama file)
+					$foto2 = basename($_POST['foto2']);
+					if($foto2 !== '' && file_exists($target_path.$foto2)){
+						unlink($target_path.$foto2);
+					}
+					$data = array($nama_foto, $id);
+					$sql = 'UPDATE member SET gambar=?  WHERE member.id_member=?';
+					$row = $config -> prepare($sql);
+					$row -> execute($data);
+					echo '<script>window.location="../../index.php?page=user&success=edit-data"</script>';
+				}else{
+					echo $gagal;
+				}
 			}
 		}
 	}
@@ -141,10 +150,10 @@ if(!empty($_SESSION['admin'])){
 	if(!empty($_GET['pass'])){
 		$id = htmlentities($_POST['id']);
 		$user = htmlentities($_POST['user']);
-		$pass = htmlentities($_POST['pass']);
+		$pass = $_POST['pass'];
 		
 		$data[] = $user;
-		$data[] = md5($pass);
+		$data[] = password_hash($pass, PASSWORD_DEFAULT);
 		$data[] = $id;
 		$sql = 'UPDATE login SET user=?,pass=? WHERE id_member=?';
 		$row = $config -> prepare($sql);

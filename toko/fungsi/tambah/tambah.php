@@ -2,6 +2,9 @@
 session_start();
 if(!empty($_SESSION['admin'])){
 	require '../../config.php';
+	if($_SERVER['REQUEST_METHOD'] === 'POST' && !csrf_check()){
+		die('Token CSRF tidak valid.');
+	}
 	if(!empty($_GET['kategori'])){
 		$nama= $_POST['kategori'];
 		$tgl= date("j F Y, G:i");

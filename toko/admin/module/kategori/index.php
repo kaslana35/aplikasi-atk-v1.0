@@ -34,6 +34,7 @@
 							$edit = $row->fetch();
 						?>
 						<form method="POST" action="fungsi/edit/edit.php?kategori=edit">
+							<?php echo csrf_input(); ?>
 							<table>
 								<tr>
 									<td style="width:15pc;"><input type="text" class="form-control" value="<?= $edit['nama_kategori'];?>" required name="kategori" placeholder="Masukan Kategori Barang Baru">
@@ -45,6 +46,7 @@
 						</form>
 						<?php }else{?>
 						<form method="POST" action="fungsi/tambah/tambah.php?kategori=tambah">
+							<?php echo csrf_input(); ?>
 							<table>
 								<tr>
 									<td style="width:15pc;"><input type="text" class="form-control" required name="kategori" placeholder="Masukan Kategori Barang Baru"></td>
