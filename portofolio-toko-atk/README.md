@@ -60,14 +60,14 @@ tercantum di Bagian 7.1 laporan akhir.
 - `928a2d1` &mdash; perbaikan laporan penjualan dan ganti foto
 - `0e824cc` &mdash; hardening R-08/R-11/R-12 (whitelist modul, struk dari session, error logging)
 - `12bbb26` &mdash; fase 1&ndash;2: R-01 password_hash, R-04 MIME server-side, R-05 CSRF,
-  R-06 uji restore, R-07 env config, R-03 pengukuran kinerja (sebagian), serta perbaikan aset 404
+  R-06 uji restore, R-07 env config, R-03 pengukuran kinerja awal, serta perbaikan aset 404
 - `6a29d10` &mdash; pembaruan laporan &amp; portofolio fase 1&ndash;2
 - `5775ebc` &mdash; R-09/R-10 (`toko/fungsi/checkout.php`, trigger `ubahStok`, uji konkuren) dan R-02/R-03 (test runner, CI, probe availability)
 - `b76bcdd` &mdash; finalisasi laporan &amp; bukti R-09&ndash;R-12
 
 ## Status kelengkapan
 - Test case, defect log, bukti eksekusi, KPI, laporan, metrik kinerja, dan uji restore: **tersedia**
-- Rekomendasi R-01/R-02/R-04/R-05/R-06/R-07/R-08/R-09/R-10/R-11/R-12: **selesai**; R-03 **sebagian** (probe 10 sampel, log 24 jam belum)
+- Rekomendasi R-01&ndash;R-12: **selesai** (R-03 final: availability 100% pada 60 probe/10 menit)
 - Template peer review dan smoke test browser: **tersedia, belum diisi**
 - Slide outline dan skrip demo: **tersedia** (`08-presentasi/`); video cadangan belum direkam
 

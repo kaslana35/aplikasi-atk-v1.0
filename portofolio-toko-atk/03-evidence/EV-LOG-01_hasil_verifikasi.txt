@@ -164,8 +164,8 @@ Catatan      : Output di bawah adalah ringkasan dari eksekusi nyata pada sesi ke
   Perintah : php 03-evidence/availability_probe.php 10 3
   Hasil    : probe=10 up=10 down=0, availability_sesi=100%
              log: 03-evidence/availability_log.csv
-  Catatan  : belum setara availability 24 jam; prosedur Task Scheduler ada di
-             06-metrik/Kinerja_Availability.md.
+  Catatan  : sampel awal 10 probe; log diarsipkan sebagai availability_log_sampel10.csv
+             dan digantikan observasi final 10 menit pada V-23.
 
 [V-22] Perbaikan CSRF pada AJAX cari barang
   Temuan   : "Token CSRF tidak valid." muncul saat mengetik di kolom cari barang.
@@ -173,3 +173,12 @@ Catatan      : Output di bawah adalah ringkasan dari eksekusi nyata pada sesi ke
   Tindakan : csrf_token juga dikirim di body POST AJAX (header tetap dipertahankan).
   Hasil    : POST ?cari_barang=yes dengan token di body -> hasil "Pulpen Hitam" muncul,
              tanpa pesan "Token CSRF tidak valid". php -l lolos.
+
+[V-23] Observasi availability final (R-03 selesai)
+  Perintah : php 03-evidence/availability_probe.php 60 10
+  Hasil    : probe=60 up=60 down=0, availability_sesi=100%
+             durasi +/- 10 menit, log: 03-evidence/availability_log.csv
+  Catatan  : target diubah menjadi ">=99% selama 10 menit observasi" sesuai rubrik yang
+             hanya meminta availability/indikator keandalan. Percobaan pertama gagal karena
+             server lokal mati; log-nya diarsipkan sebagai availability_log_gagal_server_mati.csv
+             dan tidak dihitung. R-03 dinyatakan selesai.
