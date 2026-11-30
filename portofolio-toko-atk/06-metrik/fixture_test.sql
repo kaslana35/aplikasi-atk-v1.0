@@ -56,8 +56,8 @@ INSERT INTO barang VALUES ('BR001', 1, 'Pulpen Hitam', 4000, 5), ('BR002', 8, 'B
 INSERT INTO penjualan (id_barang, id_member, jumlah, total) VALUES ('BR001', 1, '2', 8000);
 INSERT INTO nota VALUES ('TAA2020-11-050001', 1, 8000, '5 November 2020', '11-2020');
 INSERT INTO detail_nota (id_barang, id_nota, jumlah, total) VALUES ('BR001', 'TAA2020-11-050001', 2, 8000);
-INSERT INTO nota VALUES ('TAA2026-12-010001', 1, 99999, '1 December 2026', '12-2026');
-INSERT INTO detail_nota (id_barang, id_nota, jumlah, total) VALUES ('BR001', 'TAA2026-12-010001', 2, 8000);
+INSERT INTO nota VALUES ('TAA2099-01-010001', 1, 99999, '1 January 2099', '99-2099');
+INSERT INTO detail_nota (id_barang, id_nota, jumlah, total) VALUES ('BR001', 'TAA2099-01-010001', 2, 8000);
 INSERT INTO toko VALUES (1, 'Toko ATK AMAN', 'Jl. Garuda', '0852', 'Ijay');
 
 CREATE TRIGGER ubahStok AFTER INSERT ON detail_nota FOR EACH ROW

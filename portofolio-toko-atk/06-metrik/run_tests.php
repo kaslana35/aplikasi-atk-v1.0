@@ -99,7 +99,7 @@ try{
         && $sukses_agregat['success'] && $stok_akhir == 1,
         $pesan_agregat);
 
-    $periode = $lihat->periode_jual('12-2026');
+    $periode = $lihat->periode_jual('99-2099');
     uji('AUT-16', 'Laporan periode memakai total item, bukan nota.total',
         count($periode) === 1 && (float)$periode[0]['total'] === 8000.0,
         'total=' . (isset($periode[0]['total']) ? $periode[0]['total'] : 'tidak ada'));
