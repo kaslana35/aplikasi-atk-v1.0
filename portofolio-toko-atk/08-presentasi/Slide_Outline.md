@@ -22,7 +22,8 @@ Setiap slide mencantumkan ID bukti yang bisa dirujuk saat Q&A.
 - MK35 Testing dan Implementasi Sistem &middot; Semester V &middot; 29 November 2026
 - Kelompok & anggota: `[Nama]`, `[Nama]`, `[Nama]`, `[Nama]`
 - Dosen pengampu: Fatima Felawati, M.Kom
-- **Catatan pembicara:** sapa, sebut peran masing-masing.
+- Repositori: https://github.com/kaslana35/aplikasi-atk-v1.0
+- **Catatan pembicara:** sapa, sebut peran masing-masing, sebut link repo jika dosen menanyakan keterlacakan commit.
 
 ### Slide 2 — Masalah & tujuan (0:30&ndash;1:00)
 - Klien meminta rekomendasi tertulis: *"Apakah versi ini siap diluncurkan, dan apa yang harus diperbaiki?"*

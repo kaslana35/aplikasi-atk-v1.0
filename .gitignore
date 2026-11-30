@@ -11,6 +11,7 @@ Thumbs.db
 .idea/
 .vscode/
 *.tmp
+~$*
 
 # Dependensi & build (kalau nanti dipakai)
 vendor/

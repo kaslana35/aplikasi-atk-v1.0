@@ -35,7 +35,7 @@
 <h1>Laporan Akhir Terintegrasi</h1>
 <p style="font-size:12pt;margin:0 0 3pt;">Evaluasi Kualitas dan Kesiapan Go-Live Aplikasi Toko ATK</p>
 <p class="meta">Mata kuliah: Testing dan Implementasi Sistem (MK35) &middot; Semester V &middot; Pertemuan 9&ndash;15 &middot; 29 November 2026<br>
-Dosen pengampu: Fatima Felawati, M.Kom &middot; Objek: aplikasi kasir Toko ATK &middot; Versi baseline v1 = commit <code>8dfcfb8</code>, v2 = <code>928a2d1</code>, hardening = <code>0e824cc</code>, fase 1&ndash;2 = <code>12bbb26</code>, dokumen = <code>6a29d10</code>, R-09/R-10/R-02/R-03 = <code>5775ebc</code>, final = <code>b76bcdd</code>; perbaikan D-09&ndash;D-13 belum di-commit</p>
+Dosen pengampu: Fatima Felawati, M.Kom &middot; Objek: aplikasi kasir Toko ATK &middot; Versi baseline v1 = commit <code>8dfcfb8</code>, v2 = <code>928a2d1</code>, hardening = <code>0e824cc</code>, fase 1&ndash;2 = <code>12bbb26</code>, dokumen = <code>6a29d10</code>, R-09/R-10/R-02/R-03 = <code>5775ebc</code>, final = <code>b76bcdd</code>; D-09&ndash;D-13 = <code>42a7c20</code>/<code>aae24d4</code></p>
 
 <h2>1. Ringkasan Eksekutif</h2>
 <p class="decision">Keputusan: CONDITIONAL GO (layak diluncurkan bertahap/pilot dengan syarat pemantauan).</p>
@@ -244,7 +244,7 @@ supaya perbandingan v1&ndash;v2 adil.</p>
 <tr><td>P2</td><td>R-11</td><td>Ambil data struk (bayar/kembali) dari session/DB, bukan GET</td><td>Sedang</td><td>Rendah</td><td>Integration/System Tester</td><td>0 nilai struk dapat diubah lewat URL; diverifikasi EV-07 V-09</td><td class="good">Done</td></tr>
 <tr><td>P2</td><td>R-12</td><td>Ganti <code>error_reporting(1)</code> dengan logging terarah ke file</td><td>Sedang</td><td>Rendah</td><td>Implementation/Documentation Lead</td><td>0 notice tersembunyi &amp; 1 file log aktif; diverifikasi EV-07 V-10</td><td class="good">Done</td></tr>
 </table>
-<p class="small">Prioritas: P1 wajib sebelum pilot / rollout penuh, P2 dalam 1 sprint setelah pilot. Pemilik ditulis peran; pemetaan ke nama mahasiswa mengikuti pembagian tugas kelompok di README. R-08/R-11/R-12 di-commit di <code>0e824cc</code>; R-01/R-04/R-05/R-06/R-07 selesai pada fase 1&ndash;2 (EV-07 V-11&ndash;V-16, commit <code>12bbb26</code>). R-09/R-10 selesai lewat <code>proses_checkout()</code> (EV-07 V-19); R-02 selesai (V-20); R-03 selesai dengan observasi 10 menit (V-23). Semua di-commit di <code>5775ebc</code>; D-09&ndash;D-13 belum di-commit.</p>
+<p class="small">Prioritas: P1 wajib sebelum pilot / rollout penuh, P2 dalam 1 sprint setelah pilot. Pemilik ditulis peran; pemetaan ke nama mahasiswa mengikuti pembagian tugas kelompok di README. R-08/R-11/R-12 di-commit di <code>0e824cc</code>; R-01/R-04/R-05/R-06/R-07 selesai pada fase 1&ndash;2 (EV-07 V-11&ndash;V-16, commit <code>12bbb26</code>). R-09/R-10 selesai lewat <code>proses_checkout()</code> (EV-07 V-19); R-02 selesai (V-20); R-03 selesai dengan observasi 10 menit (V-23). Semua di-commit di <code>5775ebc</code>; D-09&ndash;D-13 di-commit di <code>42a7c20</code> dan <code>aae24d4</code>.</p>
 
 <h2>6. Lessons Learned (Start&ndash;Stop&ndash;Continue)</h2>
 <h3>Start</h3>
@@ -267,6 +267,7 @@ supaya perbandingan v1&ndash;v2 adil.</p>
 
 <h2 class="page">7. Lampiran</h2>
 <h3>7.1 Evidence index</h3>
+<p>Repositori proyek: <a href="https://github.com/kaslana35/aplikasi-atk-v1.0">https://github.com/kaslana35/aplikasi-atk-v1.0</a>. Riwayat commit digunakan sebagai bukti kontribusi dan keterlacakan perbaikan.</p>
 <table>
 <tr><th>ID</th><th>Jenis</th><th>Lokasi file</th><th>Tanggal</th><th>Pemilik</th></tr>
 <tr><td>EV-01</td><td>Commit</td><td><code>dfc0f51</code> (perbaikan login)</td><td>29-11-2026</td><td>Implementation Lead</td></tr>
@@ -335,7 +336,7 @@ diklaim sudah dilakukan.</p>
 <p class="small">Seluruh artefak pada tabel tersedia, kecuali form peer review dan smoke test browser yang masih berupa template belum diisi. Video cadangan demo belum direkam. Status ini tidak mengubah angka metrik di bagian sebelumnya.</p>
 
 <div class="footer-note">
-Dibuat: 29 November 2026, diperbarui 30 November 2026 &middot; Objek: Toko ATK &middot; v1 = 8dfcfb8 &rarr; v2 = 928a2d1 &rarr; hardening 0e824cc &rarr; fase 1&ndash;2 = 12bbb26 &rarr; R-09/R-10/R-02/R-03 = 5775ebc &rarr; final = b76bcdd &rarr; D-09&ndash;D-13 (belum di-commit) &middot; Keputusan: Conditional Go (pilot internal, then rollout).
+Dibuat: 29 November 2026, diperbarui 30 November 2026 &middot; Objek: Toko ATK &middot; v1 = 8dfcfb8 &rarr; v2 = 928a2d1 &rarr; hardening 0e824cc &rarr; fase 1&ndash;2 = 12bbb26 &rarr; R-09/R-10/R-02/R-03 = 5775ebc &rarr; final = b76bcdd &rarr; D-09&ndash;D-13 = 42a7c20/aae24d4 &middot; Repositori: https://github.com/kaslana35/aplikasi-atk-v1.0 &middot; Keputusan: Conditional Go (pilot internal, then rollout).
 </div>
 
 </body>

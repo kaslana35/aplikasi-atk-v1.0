@@ -7,7 +7,8 @@ Enam modul yang saling terhubung: autentikasi, keranjang, pembayaran/cetak struk
 
 - Baseline v1: commit `8dfcfb8`
 - Versi perbaikan v2: commit `928a2d1`
-- Periode pengujian: 29 November 2026
+- Periode pengujian: 29 November 2026, diperbarui 30 November 2026
+- Repositori: https://github.com/kaslana35/aplikasi-atk-v1.0
 
 ## Anggota dan peran
 | Peran | Nama | Tugas utama |
@@ -64,7 +65,7 @@ tercantum di Bagian 7.1 laporan akhir.
 - `6a29d10` &mdash; pembaruan laporan &amp; portofolio fase 1&ndash;2
 - `5775ebc` &mdash; R-09/R-10 (`toko/fungsi/checkout.php`, trigger `ubahStok`, uji konkuren) dan R-02/R-03 (test runner, CI, probe availability)
 - `b76bcdd` &mdash; finalisasi laporan &amp; bukti R-09&ndash;R-12
-- D-09&ndash;D-13 (belum di-commit): whitelist sub-modul, token CSRF laporan, agregasi stok, guard warning PHP, total laporan per bulan
+- `42a7c20`/`aae24d4` &mdash; D-09&ndash;D-13: whitelist sub-modul, token CSRF laporan, agregasi stok, guard warning PHP, total laporan per bulan
 
 ## Status kelengkapan
 - Test case, defect log, bukti eksekusi, KPI, laporan, metrik kinerja, dan uji restore: **tersedia**
