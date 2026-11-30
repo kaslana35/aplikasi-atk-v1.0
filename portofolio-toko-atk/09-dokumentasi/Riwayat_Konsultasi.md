@@ -3,7 +3,7 @@
 - **Periode:** 29–30 November 2026
 - **Objek:** aplikasi kasir Toko ATK (PHP 8 + MySQL 26.10)
 - **Repositori:** https://github.com/kaslana35/aplikasi-atk-v1.0
-- **Versi akhir:** v2 — commit `422777e`
+- **Versi akhir:** v2 — commit `e4166a2`
 - **Catatan:** dokumen ini adalah **ringkasan kronologis** dari sesi konsultasi, bukan transkrip kata-per-kata. Semua angka merujuk ke bukti di `03-evidence/` dan laporan akhir.
 
 ---
@@ -69,7 +69,8 @@ Dijalankan pada DB uji `toko_regresi` (dibuat dari salinan DB, lalu dihapus sete
 | Keamanan hapus & session | `hapus.php` kini hanya menerima **POST + token CSRF**; link hapus di kategori dan jual diubah jadi form POST. `login.php` menambah `session_regenerate_id(true)`. |
 | Uji keamanan | GET hapus tanpa token → ditolak; POST dengan token → berhasil; login tetap sukses setelah regenerasi session. |
 | Test | Fixture memakai periode unik `99-2099` agar tidak tabrakan dengan nota hasil test saat tanggal berubah; **16/16 tetap LULUS**. |
-| Commit | `8d27a5a`, `ab69f82`, `e8c552b`, `fd69bca`. |
+| Aset presentasi | Dibuat deck final `Laporan_Akhir_Presentasi_v2.pptx` (19 slide, validasi PASSED), `README_Presentasi.md`, dan `Video_Cadangan_Checklist.md`. Nama anggota & peer review masih placeholder. |
+| Commit | `8d27a5a`, `ab69f82`, `e8c552b`, `fd69bca`, `eaeff6f`, `e4166a2`. |
 
 ---
 
@@ -88,7 +89,7 @@ Dijalankan pada DB uji `toko_regresi` (dibuat dari salinan DB, lalu dihapus sete
 | Checklist go-live | **9/11 (82%)** |
 | Keputusan | **Conditional Go** — bukan karena test gagal, tapi item 8 (rekonsiliasi nota harian) sebagian dan item 9 (pelatihan kasir) belum |
 | Laporan | HTML, PDF, dan DOCX konsisten; EV-01…EV-26; D-01…D-13 |
-| Git | `git status` bersih pada commit `422777e` |
+| Git | `git status` bersih pada commit `e4166a2` |
 
 ---
 
