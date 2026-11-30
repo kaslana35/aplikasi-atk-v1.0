@@ -64,6 +64,7 @@ tercantum di Bagian 7.1 laporan akhir.
 - `6a29d10` &mdash; pembaruan laporan &amp; portofolio fase 1&ndash;2
 - `5775ebc` &mdash; R-09/R-10 (`toko/fungsi/checkout.php`, trigger `ubahStok`, uji konkuren) dan R-02/R-03 (test runner, CI, probe availability)
 - `b76bcdd` &mdash; finalisasi laporan &amp; bukti R-09&ndash;R-12
+- D-09&ndash;D-13 (belum di-commit): whitelist sub-modul, token CSRF laporan, agregasi stok, guard warning PHP, total laporan per bulan
 
 ## Status kelengkapan
 - Test case, defect log, bukti eksekusi, KPI, laporan, metrik kinerja, dan uji restore: **tersedia**

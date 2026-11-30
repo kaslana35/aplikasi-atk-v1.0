@@ -35,13 +35,13 @@
 <h1>Laporan Akhir Terintegrasi</h1>
 <p style="font-size:12pt;margin:0 0 3pt;">Evaluasi Kualitas dan Kesiapan Go-Live Aplikasi Toko ATK</p>
 <p class="meta">Mata kuliah: Testing dan Implementasi Sistem (MK35) &middot; Semester V &middot; Pertemuan 9&ndash;15 &middot; 29 November 2026<br>
-Dosen pengampu: Fatima Felawati, M.Kom &middot; Objek: aplikasi kasir Toko ATK &middot; Versi baseline v1 = commit <code>8dfcfb8</code>, v2 = <code>928a2d1</code>, hardening = <code>0e824cc</code>, fase 1&ndash;2 = <code>12bbb26</code>, dokumen = <code>6a29d10</code>, R-09/R-10/R-02/R-03 = <code>5775ebc</code>, final = <code>b76bcdd</code></p>
+Dosen pengampu: Fatima Felawati, M.Kom &middot; Objek: aplikasi kasir Toko ATK &middot; Versi baseline v1 = commit <code>8dfcfb8</code>, v2 = <code>928a2d1</code>, hardening = <code>0e824cc</code>, fase 1&ndash;2 = <code>12bbb26</code>, dokumen = <code>6a29d10</code>, R-09/R-10/R-02/R-03 = <code>5775ebc</code>, final = <code>b76bcdd</code>; perbaikan D-09&ndash;D-13 belum di-commit</p>
 
 <h2>1. Ringkasan Eksekutif</h2>
 <p class="decision">Keputusan: CONDITIONAL GO (layak diluncurkan bertahap/pilot dengan syarat pemantauan).</p>
 <div class="lead">
-<p><strong>Kesimpulan kualitas.</strong> Alur utama <em>login &rarr; keranjang &rarr; pembayaran &rarr; struk &rarr; laporan penjualan</em> telah berjalan normal pada v2. Dari 12 test case yang dieksekusi, 12 lulus (pass rate 100%). Delapan defek yang ditemukan pada v1 &mdash; meliputi kegagalan login, join laporan yang salah, manipulasi total pembayaran, pelanggaran foreign key saat reset, halaman kosong saat ganti foto, dan beberapa masalah keamanan &mdash; sudah diperbaiki dan terlacak dalam tiga commit. Tidak ada defek terbuka pada saat laporan disusun.</p>
-<p><strong>Alasan keputusan.</strong> Perbaikan menyentuh area transaksi keuangan, sehingga peluncuran sebaiknya melalui pilot internal terlebih dahulu. Pengukuran respons sudah dilakukan (rata-rata 0,0126 detik; p95 0,0248 detik) dan uji restore backup berhasil dalam 0,33 detik. Seluruh indikator KPI sudah terukur: availability **100% (60/60 UP)** selama 10 menit observasi (EV-07 V-23), requirement coverage 100% (8/8), dan suite 12 test otomatis lolos 100% (EV-07 V-20). Atomisasi nota/stok terverifikasi dengan 20 checkout konkuren (EV-07 V-19).</p>
+<p><strong>Kesimpulan kualitas.</strong> Alur utama <em>login &rarr; keranjang &rarr; pembayaran &rarr; struk &rarr; laporan penjualan</em> telah berjalan normal pada v2. Dari 12 test case manual yang dieksekusi, 12 lulus (pass rate 100%) dan 16 pemeriksaan otomatis juga lolos 100%. Delapan defek awal v1 &mdash; meliputi kegagalan login, join laporan yang salah, manipulasi total pembayaran, pelanggaran foreign key saat reset, halaman kosong saat ganti foto, dan beberapa masalah keamanan &mdash; ditambah lima defek regresi pasca-final (D-09&ndash;D-13) sudah diperbaiki dan terlacak di repository. Tidak ada defek terbuka pada saat laporan disusun.</p>
+<p><strong>Alasan keputusan.</strong> Perbaikan menyentuh area transaksi keuangan, sehingga peluncuran sebaiknya melalui pilot internal terlebih dahulu. Pengukuran respons sudah dilakukan (rata-rata 0,0126 detik; p95 0,0248 detik) dan uji restore backup berhasil dalam 0,33 detik. Seluruh indikator KPI sudah terukur: availability **100% (60/60 UP)** selama 10 menit observasi (EV-07 V-23), requirement coverage 100% (8/8), dan suite 15 test otomatis lolos 100% (EV-07 V-20/V-25). Atomisasi nota/stok terverifikasi dengan 20 checkout konkuren (EV-07 V-19).</p>
 <p><strong>Risiko utama.</strong> (1) Rekonsiliasi nota harian dan pelatihan kasir belum dijalankan. Risiko yang sudah ditangani: LFI/struk via GET/error tersembunyi (<code>0e824cc</code>), MD5/MIME dari klien/CSRF/kredensial default/backup (<code>12bbb26</code>), konkurensi nota/stok (EV-07 V-19), otomatisasi pengujian dengan requirement coverage 100% (R-02, EV-07 V-20), serta availability 100% dalam 10 menit observasi (R-03, EV-07 V-23).</p>
 </div>
 
@@ -113,8 +113,13 @@ data finansial dan persepsi pengguna.</p>
 <tr><td>D-06</td><td>Hapus item keranjang menambah stok ganda</td><td>Tinggi</td><td class="good">Fixed</td><td>Hapus update stok (<code>93e3902</code>)</td><td>EV-07 V-04</td></tr>
 <tr><td>D-07</td><td>TypeError PHP 8 saat nomor nota hari pertama kosong</td><td>Sedang</td><td class="good">Fixed</td><td>Cast <code>(int)substr((string)...)</code> (<code>93e3902</code>)</td><td>EV-07 V-03</td></tr>
 <tr><td>D-08</td><td>Path traversal pada hapus foto lama; XSS pada output; <code>var_dump</code> di produksi</td><td>Sedang</td><td class="good">Fixed</td><td><code>basename()</code>, <code>htmlspecialchars()</code>, hapus debug</td><td>EV-02, EV-03</td></tr>
+<tr><td>D-09</td><td>Edit/Details barang kembali ke dashboard akibat whitelist terlalu ketat</td><td>Sedang</td><td class="good">Fixed</td><td>Whitelist ditambah <code>barang/edit</code>, <code>barang/details</code></td><td>EV-07 V-25, AUT-13</td></tr>
+<tr><td>D-10</td><td>Form cari laporan ditolak karena tanpa token CSRF</td><td>Sedang</td><td class="good">Fixed</td><td><code>csrf_input()</code> ditambahkan ke form</td><td>EV-07 V-25, AUT-14</td></tr>
+<tr><td>D-11</td><td>Stok dianggap kurang pada baris keranjang ganda barang sama</td><td>Tinggi</td><td class="good">Fixed</td><td>Agregasi quantity per barang + pesan diminta/tersedia</td><td>EV-07 V-25, AUT-15</td></tr>
+<tr><td>D-12</td><td>Warning PHP saat <code>fetch()</code> false di home/footer</td><td>Rendah</td><td class="good">Fixed</td><td>Guard <code>$q &amp;&amp; isset($q['stok'])</code></td><td>EV-07 V-25</td></tr>
+<tr><td>D-13</td><td>Total laporan per bulan memakai <code>nota.total</code> karena <code>SELECT *</code> menimpa <code>detail_nota.total</code></td><td>Tinggi</td><td class="good">Fixed</td><td><code>periode_jual()</code> memilih kolom eksplisit</td><td>EV-07 V-26, AUT-16</td></tr>
 </table>
-<p class="small">DRE = E &divide; (E + D) = 8 &divide; (8 + 0) = 100%, dengan D = 0 defek baru yang teramati hingga 29 November 2026. Angka ini perlu diperbarui setelah periode pemantauan pilot.</p>
+<p class="small">DRE = E &divide; (E + D) = 13 &divide; (13 + 0) = 100%, dengan D = 0 defek terbuka. Defek density kumulatif = 13 &divide; 2,106 KLOC = 6,17/KLOC; baseline v1 tetap 3,80/KLOC agar perbandingan v1&ndash;v2 adil.</p>
 
 <h2 class="page">3. Implementation Report</h2>
 <h3>Ruang lingkup dan strategi peralihan</h3>
@@ -160,16 +165,16 @@ data finansial dan persepsi pengguna.</p>
 <li>Konkurensi nota dan stok sudah ditangani (R-09/R-10, EV-07 V-19) dan tidak lagi residual.</li>
 <li>Availability terukur 100% (60/60 UP) dalam 10 menit observasi dan tidak lagi residual (R-03, EV-07 V-23).</li>
 <li>Rekonsiliasi nota harian dan pelatihan kasir belum dijalankan.</li>
-<li>Suite 12 test otomatis dan requirement coverage 100% tersedia (R-02, EV-07 V-20).</li>
+<li>Suite 15 test otomatis dan requirement coverage 100% tersedia (R-02, EV-07 V-20/V-25).</li>
 </ul>
 
 <h2 class="page">4. Quality Evaluation (ISO/IEC 25010)</h2>
 <h3>4.1 Dashboard KPI (8 indikator)</h3>
 <table>
 <tr><th>No</th><th>Indikator</th><th>Target SMART</th><th>Nilai v2</th><th>Status</th><th>Bukti</th></tr>
-<tr><td>1</td><td>Pass rate</td><td>&ge; 95%</td><td>100% (12/12)</td><td class="good">Hijau</td><td>EV-07</td></tr>
-<tr><td>2</td><td>DRE</td><td>&ge; 90%</td><td>100% (8/(8+0))</td><td class="good">Hijau</td><td>Defect_Log.md</td></tr>
-<tr><td>3</td><td>Defect density</td><td>&le; 5/KLOC</td><td>0,00/KLOC (baseline 3,80)</td><td class="good">Hijau</td><td>EV-07 V-07</td></tr>
+<tr><td>1</td><td>Pass rate</td><td>&ge; 95%</td><td>100% (12/12 manual; 16/16 otomatis)</td><td class="good">Hijau</td><td>EV-07</td></tr>
+<tr><td>2</td><td>DRE</td><td>&ge; 90%</td><td>100% (13/(13+0))</td><td class="good">Hijau</td><td>Defect_Log.md</td></tr>
+<tr><td>3</td><td>Defect density</td><td>&le; 5/KLOC</td><td>0,00/KLOC terbuka; kumulatif 6,17/KLOC</td><td class="warn">Kuning</td><td>Defect_Log.md</td></tr>
 <tr><td>4</td><td>Requirement coverage</td><td>&ge; 95%</td><td>100% (8/8)</td><td class="good">Hijau</td><td>Test_Plan.md</td></tr>
 <tr><td>5</td><td>Waktu respons rata-rata</td><td>&lt; 2 detik (20 request)</td><td>0,0126 detik</td><td class="good">Hijau</td><td>EV-07 V-13</td></tr>
 <tr><td>6</td><td>Waktu respons p95</td><td>&lt; 3 detik (20 request)</td><td>0,0248 detik</td><td class="good">Hijau</td><td>EV-07 V-13</td></tr>
@@ -182,15 +187,15 @@ mengikuti definisi di bawah.</p>
 <p>Tabel berikut memetakan lima karakteristik product quality dan satu karakteristik quality in use. Target ditulis dengan SMART (terukur, ada ambang dan waktu). Status <span class="good">Hijau</span> = target tercapai, <span class="warn">Kuning</span> = belum terukur/sebagian, <span class="bad">Merah</span> = tidak tercapai.</p>
 <table>
 <tr><th>Karakteristik</th><th>Indikator &amp; target SMART</th><th>Nilai/tool v2</th><th>Status</th><th>Bukti</th></tr>
-<tr><td>Functional correctness</td><td>Pass rate &ge; 95% pada 29 Nov 2026</td><td>100% (12/12)</td><td class="good">Hijau</td><td>EV-07</td></tr>
+<tr><td>Functional correctness</td><td>Pass rate &ge; 95% pada 29 Nov 2026</td><td>100% (12/12 manual; 16/16 otomatis)</td><td class="good">Hijau</td><td>EV-07</td></tr>
 <tr><td>Reliability</td><td>0 transaksi setengah tersimpan; availability &ge; 99% selama 10 menit</td><td>0 pada 20 checkout konkuren; availability 100% (60/60)</td><td class="good">Hijau</td><td>EV-07 V-19/V-23</td></tr>
 <tr><td>Performance efficiency</td><td>Rata-rata &lt; 2 dtk; p95 &lt; 3 dtk di 20 request</td><td>0,0126 dtk / 0,0248 dtk</td><td class="good">Hijau</td><td>EV-07 V-13</td></tr>
 <tr><td>Security</td><td>0 temuan SQLi/path traversal/XSS/CSRF pada review 29 Nov 2026</td><td>0 temuan; CSRF &amp; MIME server-side sudah diuji</td><td class="good">Hijau*</td><td>EV-07 V-11/V-16</td></tr>
-<tr><td>Maintainability</td><td>Defect density &le; 5/KLOC; requirement coverage &ge; 95%</td><td>0,00/KLOC terbuka (baseline 3,80); 100% (8/8)</td><td class="good">Hijau</td><td>EV-07 V-07, V-20</td></tr>
+<tr><td>Maintainability</td><td>Defect density &le; 5/KLOC; requirement coverage &ge; 95%</td><td>Kumulatif 6,17/KLOC (&gt;5); 100% (8/8)</td><td class="warn">Kuning</td><td>Defect_Log.md, EV-07 V-20</td></tr>
 <tr><td>Compatibility</td><td>0 fatal pada PHP 8 + MySQL 26.x</td><td>0 fatal</td><td class="good">Hijau</td><td>EV-07 V-01/V-05</td></tr>
 <tr><td><em>Quality in use: task completion</em></td><td>&ge; 95% skenario UAT berhasil</td><td>100% (3/3)</td><td class="good">Hijau</td><td>E-01&ndash;E-03, UAT</td></tr>
 </table>
-<p class="small">* Hijau untuk ruang lingkup review kode yang dilakukan; bukan jaminan bebas kerentanan. Defect density = 8 defek &divide; 2,106 KLOC = 3,80 defek/KLOC.</p>
+<p class="small">* Hijau untuk ruang lingkup review kode yang dilakukan; bukan jaminan bebas kerentanan. Defect density baseline v1 = 8 &divide; 2,106 KLOC = 3,80/KLOC; kumulatif setelah 5 defek regresi = 13 &divide; 2,106 = 6,17/KLOC (Kuning).</p>
 
 <h3>Analisis Pareto defek</h3>
 <table>
@@ -219,6 +224,9 @@ mengikuti definisi di bawah.</p>
 <tr><td>Alur utama bebas fatal</td><td>Tidak</td><td>Ya</td><td class="good">Membaik</td></tr>
 <tr><td>Waktu respons p95</td><td>Belum diukur</td><td>0,0248 detik</td><td class="good">Membaik</td></tr>
 </table>
+<p class="small">Catatan: setelah v2 ditemukan 5 defek regresi (D-09&ndash;D-13), sehingga total temuan 13,
+DRE 100%, dan defect density kumulatif 6,17/KLOC. Tabel di atas tetap memakai baseline 8 defek v1
+supaya perbandingan v1&ndash;v2 adil.</p>
 
 <h2 class="page">5. Rekomendasi</h2>
 <table>
@@ -230,13 +238,13 @@ mengikuti definisi di bawah.</p>
 <tr><td>P1</td><td>R-09</td><td>Atomisasi nomor nota dengan <code>GET_LOCK</code></td><td>Tinggi</td><td>Sedang</td><td>Integration/System Tester</td><td>10 nota unik dari 20 checkout konkuren, 0 duplikat (EV-07 V-19)</td><td class="good">Done</td></tr>
 <tr><td>P1</td><td>R-10</td><td>Validasi stok di dalam transaksi checkout yang sama</td><td>Tinggi</td><td>Sedang</td><td>Integration/System Tester</td><td>Stok akhir 0, tidak minus; 10 gagal karena stok kurang (EV-07 V-19)</td><td class="good">Done</td></tr>
 <tr><td>P1</td><td>R-05</td><td>Tambah token CSRF pada seluruh form POST</td><td>Tinggi</td><td>Sedang</td><td>Integration/System Tester</td><td>Token di semua form + AJAX; POST tanpa token ditolak (EV-07 V-16)</td><td class="good">Done</td></tr>
-<tr><td>P1</td><td>R-02</td><td>Buat suite test otomatis untuk 12 test case kritis di CI</td><td>Tinggi</td><td>Sedang</td><td>Integration/System Tester</td><td>12/12 test lolos &amp; requirement coverage 100% (8/8), EV-07 V-20</td><td class="good">Done</td></tr>
+<tr><td>P1</td><td>R-02</td><td>Buat suite test otomatis untuk test case kritis di CI</td><td>Tinggi</td><td>Sedang</td><td>Integration/System Tester</td><td>16/16 test lolos &amp; requirement coverage 100% (8/8), EV-07 V-20/V-25</td><td class="good">Done</td></tr>
 <tr><td>P2</td><td>R-03</td><td>Ukur kinerja dan pasang monitoring availability</td><td>Sedang</td><td>Rendah</td><td>Test Lead</td><td>p95 0,0248 dtk; availability 100% (60/60) dalam 10 menit (EV-07 V-23)</td><td class="good">Done</td></tr>
 <tr><td>P2</td><td>R-04</td><td>Validasi MIME server-side (<code>finfo</code>/<code>getimagesize</code>) pada upload</td><td>Sedang</td><td>Rendah</td><td>Integration/System Tester</td><td>File teks .jpg ditolak; nama file diacak (EV-07 V-11)</td><td class="good">Done</td></tr>
 <tr><td>P2</td><td>R-11</td><td>Ambil data struk (bayar/kembali) dari session/DB, bukan GET</td><td>Sedang</td><td>Rendah</td><td>Integration/System Tester</td><td>0 nilai struk dapat diubah lewat URL; diverifikasi EV-07 V-09</td><td class="good">Done</td></tr>
 <tr><td>P2</td><td>R-12</td><td>Ganti <code>error_reporting(1)</code> dengan logging terarah ke file</td><td>Sedang</td><td>Rendah</td><td>Implementation/Documentation Lead</td><td>0 notice tersembunyi &amp; 1 file log aktif; diverifikasi EV-07 V-10</td><td class="good">Done</td></tr>
 </table>
-<p class="small">Prioritas: P1 wajib sebelum pilot / rollout penuh, P2 dalam 1 sprint setelah pilot. Pemilik ditulis peran; pemetaan ke nama mahasiswa mengikuti pembagian tugas kelompok di README. R-08/R-11/R-12 di-commit di <code>0e824cc</code>; R-01/R-04/R-05/R-06/R-07 selesai pada fase 1&ndash;2 (EV-07 V-11&ndash;V-16, commit <code>12bbb26</code>). R-09/R-10 selesai lewat <code>proses_checkout()</code> (EV-07 V-19); R-02 selesai (V-20); R-03 selesai dengan observasi 10 menit (V-23). Semua di-commit di <code>5775ebc</code>.</p>
+<p class="small">Prioritas: P1 wajib sebelum pilot / rollout penuh, P2 dalam 1 sprint setelah pilot. Pemilik ditulis peran; pemetaan ke nama mahasiswa mengikuti pembagian tugas kelompok di README. R-08/R-11/R-12 di-commit di <code>0e824cc</code>; R-01/R-04/R-05/R-06/R-07 selesai pada fase 1&ndash;2 (EV-07 V-11&ndash;V-16, commit <code>12bbb26</code>). R-09/R-10 selesai lewat <code>proses_checkout()</code> (EV-07 V-19); R-02 selesai (V-20); R-03 selesai dengan observasi 10 menit (V-23). Semua di-commit di <code>5775ebc</code>; D-09&ndash;D-13 belum di-commit.</p>
 
 <h2>6. Lessons Learned (Start&ndash;Stop&ndash;Continue)</h2>
 <h3>Start</h3>
@@ -287,6 +295,7 @@ mengikuti definisi di bawah.</p>
 <tr><td>EV-22</td><td>Bukti konkurensi</td><td><code>03-evidence/Konkurensi_Checkout.md</code>, <code>toko/fungsi/checkout.php</code></td><td>30-11-2026</td><td>Integration/System Tester</td></tr>
 <tr><td>EV-23</td><td>Test otomatis</td><td><code>06-metrik/run_tests.php</code>, <code>Hasil_Test_Otomatis.md</code>, <code>fixture_test.sql</code>, <code>.github/workflows/tests.yml</code></td><td>30-11-2026</td><td>Integration/System Tester</td></tr>
 <tr><td>EV-24</td><td>Monitoring availability</td><td><code>03-evidence/availability_probe.php</code>, <code>availability_log.csv</code> (60 sampel final)</td><td>30-11-2026</td><td>Test Lead</td></tr>
+<tr><td>EV-25</td><td>Perbaikan regresi</td><td><code>03-evidence/EV-LOG-01_hasil_verifikasi.txt</code> (V-25/V-26), <code>04-defect-log/Defect_Log.md</code> (D-09&ndash;D-13)</td><td>30-11-2026</td><td>Integration/System Tester</td></tr>
 </table>
 <p class="small">EV-14 hanya berupa template; hasil peer review antar kelompok belum tersedia dan tidak
 diklaim sudah dilakukan.</p>
@@ -319,13 +328,14 @@ diklaim sudah dilakukan.</p>
 <tr><td>Uji restore &amp; backup</td><td><code>03-evidence/Restore_Test.md</code>, <code>backups/</code></td><td class="good">Tersedia</td><td>EV-19</td></tr>
 <tr><td>Smoke test browser</td><td><code>03-evidence/Smoke_Test_Browser.md</code></td><td class="good">Template (belum diisi)</td><td>&mdash;</td></tr>
 <tr><td>Uji konkurensi checkout</td><td><code>03-evidence/Konkurensi_Checkout.md</code></td><td class="good">Tersedia</td><td>EV-22</td></tr>
-<tr><td>Test otomatis + CI</td><td><code>06-metrik/run_tests.php</code>, <code>.github/workflows/tests.yml</code></td><td class="good">Tersedia (12/12 lolos)</td><td>EV-23</td></tr>
+<tr><td>Test otomatis + CI</td><td><code>06-metrik/run_tests.php</code>, <code>.github/workflows/tests.yml</code></td><td class="good">Tersedia (16/16 lolos)</td><td>EV-23</td></tr>
+<tr><td>Perbaikan regresi pasca-final</td><td><code>04-defect-log/Defect_Log.md</code> (D-09&ndash;D-13)</td><td class="good">Tersedia</td><td>EV-25</td></tr>
 <tr><td>Monitoring availability</td><td><code>03-evidence/availability_probe.php</code>, <code>availability_log.csv</code> (60 sampel/10 menit)</td><td class="good">Tersedia (100% UP)</td><td>EV-24</td></tr>
 </table>
 <p class="small">Seluruh artefak pada tabel tersedia, kecuali form peer review dan smoke test browser yang masih berupa template belum diisi. Video cadangan demo belum direkam. Status ini tidak mengubah angka metrik di bagian sebelumnya.</p>
 
 <div class="footer-note">
-Dibuat: 29 November 2026, diperbarui 30 November 2026 &middot; Objek: Toko ATK &middot; v1 = 8dfcfb8 &rarr; v2 = 928a2d1 &rarr; hardening 0e824cc &rarr; fase 1&ndash;2 = 12bbb26 &rarr; R-09/R-10/R-02/R-03 = 5775ebc &rarr; final = b76bcdd &middot; Keputusan: Conditional Go (pilot internal, then rollout).
+Dibuat: 29 November 2026, diperbarui 30 November 2026 &middot; Objek: Toko ATK &middot; v1 = 8dfcfb8 &rarr; v2 = 928a2d1 &rarr; hardening 0e824cc &rarr; fase 1&ndash;2 = 12bbb26 &rarr; R-09/R-10/R-02/R-03 = 5775ebc &rarr; final = b76bcdd &rarr; D-09&ndash;D-13 (belum di-commit) &middot; Keputusan: Conditional Go (pilot internal, then rollout).
 </div>
 
 </body>

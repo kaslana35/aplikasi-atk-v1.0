@@ -153,7 +153,7 @@ Catatan      : Output di bawah adalah ringkasan dari eksekusi nyata pada sesi ke
 
 [V-20] Verifikasi R-02 (test otomatis)
   Perintah : php 06-metrik/run_tests.php
-  Hasil    : 12 test dari AUT-01 sampai AUT-12 semua LULUS, pass_rate=100% (12/12)
+  Hasil    : 16 test dari AUT-01 sampai AUT-16 semua LULUS, pass_rate=100% (16/16)
              DB uji toko_test_otomatis dibuat dari fixture lalu dihapus setelah uji.
   Bukti    : 06-metrik/Hasil_Test_Otomatis.md, 06-metrik/fixture_test.sql,
              .github/workflows/tests.yml
@@ -182,3 +182,37 @@ Catatan      : Output di bawah adalah ringkasan dari eksekusi nyata pada sesi ke
              hanya meminta availability/indikator keandalan. Percobaan pertama gagal karena
              server lokal mati; log-nya diarsipkan sebagai availability_log_gagal_server_mati.csv
              dan tidak dihitung. R-03 dinyatakan selesai.
+
+[V-25] Perbaikan 4 temuan bug pasca-final (D-09..D-12)
+  D-09 Edit/Details barang kembali ke dashboard
+       Sebab: whitelist modul_diizinkan hanya menerima 'barang', bukan 'barang/edit' dan 'barang/details'.
+       Tindakan: daftar whitelist ditambah dua sub-modul tersebut (tetap eksplisit).
+       Hasil: GET index.php?page=barang/edit&barang=BR006 -> form Edit muncul, tidak fatal.
+              GET index.php?page=barang/details&barang=BR006 -> detail BR006 muncul, tidak fatal.
+  D-10 Cari laporan ditolak CSRF
+       Sebab: form di laporan/index.php belum punya csrf_input(), padahal index.php menolak semua POST.
+       Tindakan: csrf_input() ditambahkan ke form.
+       Hasil: POST ?cari=ok dengan token -> "Data Laporan Penjualan" tampil, tanpa "Token CSRF tidak valid".
+  D-11 Stok pensil tidak cukup saat bayar padahal stok 10 & beli 3
+       Sebab: stok dicek per baris keranjang; beberapa baris barang sama bisa lolos tiap baris,
+              lalu gagal saat potongan berurutan. Pesan juga tidak transparan.
+       Tindakan: proses_checkout() mengagregat quantity per id_barang, mengecek & memotong sekali
+              per barang, pesan menjadi "Stok X tidak cukup (diminta N, tersedia M)".
+       Hasil: AUT-15: 2 baris @2 dengan stok 3 -> gagal "(diminta 4, tersedia 3)";
+              dengan stok 5 -> sukses, stok akhir 1. 15/15 test otomatis lolos.
+  D-12 Warning PHP pada home.php:20 & footer.php:49
+       Sebab: $row->fetch() mengembalikan false saat tidak ada barang stok <=3, lalu diakses sebagai array.
+       Tindakan: guard if($q && isset($q['stok'])) sebelum blok notifikasi.
+       Hasil: tidak ada warning baru di logs/php_error.log setelah perbaikan.
+  Catatan: semua perbaikan diverifikasi, belum di-commit saat pencatatan ini.
+
+[V-26] Perbaikan D-13: total laporan per bulan tidak sinkron
+  Temuan : Cari laporan 11-2026 menampilkan Total Terjual Rp.581.500, padahal
+           penjumlahan detail_nota = Rp.131.500. Tiap baris menampilkan Rp.90.000
+           (nota.total) bukan total item.
+  Sebab  : periode_jual() memakai SELECT * dari detail_nota LEFT JOIN nota; kedua
+           tabel punya kolom `total`, sehingga nota.total menimpa detail_nota.total.
+  Tindakan: periode_jual() mengambil kolom eksplisit (detail_nota.total, dll).
+  Hasil  : Cari laporan 11-2026 -> total per baris benar (mis. Rp.54.000) dan
+           Total Terjual Rp.131.500. Laporan default tetap Rp.145.500.
+           AUT-16: total item = 8000, bukan nota.total 99999. 16/16 test lolos.

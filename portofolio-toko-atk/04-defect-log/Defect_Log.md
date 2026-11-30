@@ -10,6 +10,11 @@
 | D-06 | Hapus item keranjang menambah stok ganda | Tinggi | P13 | Fixed | `93e3902` | EV-07 V-04 | EV-02 |
 | D-07 | PHP 8 TypeError: `substr(null, 13, 4) + 1` saat nota hari pertama kosong | Sedang | P13 | Fixed | `93e3902` | EV-07 V-03 | EV-02 |
 | D-08 | Path traversal pada hapus foto lama; XSS pada output; `var_dump` di produksi | Sedang | P13 | Fixed | `93e3902`, `928a2d1` | Review kode | EV-02, EV-03 |
+| D-09 | Edit/Details barang kembali ke dashboard karena whitelist terlalu ketat | Sedang | Pasca-final | Fixed | belum di-commit | EV-07 V-25 | AUT-13 |
+| D-10 | Form cari laporan ditolak karena tidak ada token CSRF | Sedang | Pasca-final | Fixed | belum di-commit | EV-07 V-25 | AUT-14 |
+| D-11 | Stok dianggap kurang saat beberapa baris keranjang barang sama | Tinggi | Pasca-final | Fixed | belum di-commit | EV-07 V-25 | AUT-15 |
+| D-12 | Warning PHP saat `fetch()` mengembalikan false di home/footer | Rendah | Pasca-final | Fixed | belum di-commit | EV-07 V-25 | Log error |
+| D-13 | Total laporan per bulan memakai `nota.total` karena `SELECT *` menimpa `detail_nota.total` | Tinggi | Pasca-final | Fixed | belum di-commit | EV-07 V-26 | AUT-16 |
 
 ## Rincian contoh (D-04)
 
@@ -21,7 +26,8 @@
 - **Rantai:** UAT-02 &rarr; INT-04/SYS-05 &rarr; EV-07(V-04) &rarr; D-04 &rarr; `93e3902` &rarr; EV-07(V-04).
 
 ## Ringkasan metrik defek
-- Total defek ditemukan (E): 8
+- Defek awal v1: 8; defek regresi pasca-final: 5 (D-09&ndash;D-13) → total temuan (E) = 13
 - Defek terbuka (D): 0
-- DRE = 8 &divide; (8+0) = 100%
-- Defect density baseline = 8 &divide; 2,106 KLOC = 3,80/KLOC; v2 (terbuka) = 0,00/KLOC
+- DRE = 13 &divide; (13+0) = 100%
+- Defect density baseline v1 = 8 &divide; 2,106 KLOC = 3,80/KLOC (dipakai untuk perbandingan v1&ndash;v2 agar adil)
+- Defect density kumulatif = 13 &divide; 2,106 KLOC = 6,17/KLOC (melebihi target &le;5, jadi status Kuning)
