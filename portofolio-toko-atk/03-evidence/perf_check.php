@@ -1,7 +1,8 @@
 <?php
 // R-03: pengukur waktu respons sederhana (20 request berurutan).
 // Jalankan: php 03-evidence/perf_check.php
-$url = 'http://localhost:8080/login.php';
+$base = getenv('APP_URL') ?: 'http://aplikasiatk.test:8080';
+$url = rtrim($base, '/') . '/login.php';
 $jumlah = 20;
 $waktu = array();
 $gagal = 0;

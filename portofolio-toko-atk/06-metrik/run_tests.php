@@ -11,7 +11,7 @@ $db_uji = 'toko_test_otomatis';
 putenv('DB_NAME=' . $db_uji);
 
 $root = dirname(__DIR__, 2) . '/toko/';
-$db_host = getenv('DB_HOST') ?: 'localhost';
+$db_host = getenv('DB_HOST') ?: '127.0.0.1';
 $db_user = getenv('DB_USER') ?: 'root';
 $db_pass = getenv('DB_PASS') !== false ? getenv('DB_PASS') : '';
 $admin = new PDO("mysql:host={$db_host}", $db_user, $db_pass);

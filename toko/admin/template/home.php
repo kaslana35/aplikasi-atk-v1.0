@@ -13,15 +13,12 @@
 				  <h1><img src="assets/img/001-stationery.png" height="50" widht = "50" alt="Logo"> DASHBOARD </h1>
 				  <hr>
 				   <?php 
-						$sql=" select * from barang where stok <=3";
+						$sql = "select * from barang where stok <= 3";
 						$row = $config -> prepare($sql);
 						$row -> execute();
-						$q = $row -> fetch();
-						if($q && isset($q['stok'])){
-							if($q['stok'] == 3){	
-							if($q['stok'] == 2){	
-							if($q['stok'] == 1){	
-								?>	
+						$barang_menipis = $row -> fetchAll();
+						foreach($barang_menipis as $q){
+							?>	
 								<script>
 									$(document).ready(function(){
 										$('#pesan_sedia').css("color","red");
@@ -38,8 +35,8 @@
 									</div>
 								</div>
 								";	
-							}}}}
-						?>
+						}
+					?>
 				  <?php $hasil_barang = $lihat -> barang_row();?>
 				  <?php $hasil_kategori = $lihat -> kategori_row();?>
 				  <?php $stok = $lihat -> barang_stok_row();?>

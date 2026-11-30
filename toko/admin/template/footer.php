@@ -46,10 +46,7 @@
 			$row = $config -> prepare($sql);
 			$row -> execute();
 			$q = $row -> fetch();
-			if($q && isset($q['stok'])){
-				if($q['stok'] == 3){
-				if($q['stok'] == 2){
-				if($q['stok'] == 1){
+			if($q){
 		?>
 		<script type="text/javascript">
 		//template
@@ -73,7 +70,7 @@
         return false;
         });
 		</script>
-        <?php }}}}?>
+        <?php } ?>
 	<script type="application/javascript">
         $(document).ready(function () {
             $("#date-popover").popover({html: true, trigger: "manual"});

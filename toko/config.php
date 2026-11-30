@@ -11,7 +11,7 @@ if(!is_dir($log_dir)){
 ini_set('error_log', $log_dir.'/php_error.log');
 
 	// R-07: kredensial dibaca dari environment; fallback untuk lingkungan lokal
-	$host 	= getenv('DB_HOST') ?: 'localhost';
+	$host 	= getenv('DB_HOST') ?: '127.0.0.1';
 	$user 	= getenv('DB_USER') ?: 'root';
 	$pass 	= getenv('DB_PASS') !== false ? getenv('DB_PASS') : '';
 	$dbname = getenv('DB_NAME') ?: 'toko';

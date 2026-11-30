@@ -5,7 +5,8 @@
  * Contoh:   php 03-evidence/availability_probe.php 10 3
  * Hasil ditulis ke 03-evidence/availability_log.csv
  */
-$url = 'http://localhost:8080/login.php';
+$base = getenv('APP_URL') ?: 'http://aplikasiatk.test:8080';
+$url = rtrim($base, '/') . '/login.php';
 $jumlah = isset($argv[1]) ? max(1, (int)$argv[1]) : 10;
 $interval = isset($argv[2]) ? max(0, (int)$argv[2]) : 3;
 $file = __DIR__ . '/availability_log.csv';
