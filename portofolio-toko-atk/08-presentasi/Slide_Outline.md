@@ -117,12 +117,12 @@ Setiap slide mencantumkan ID bukti yang bisa dirujuk saat Q&A.
 - **Bukti:** `07-refleksi/Refleksi_Tim.md` (EV-13).
 
 ### Slide 19 — Penutup & Q&A (14:30&ndash;15:00, lalu 5 menit Q&A)
-- Rekomendasi utama: migrasi `password_hash()`, automation test, ukur kinerja, uji restore.
+- Rekomendasi R-01&ndash;R-12 sudah selesai; sisa administratif: peer review, slide/video, nama anggota.
 - Keputusan tetap **Conditional Go** dengan syarat pilot + monitoring.
 - **Pernyataan AI:** laporan dan slide disusun dengan bantuan OpenCode; angka berasal dari bukti eksekusi nyata.
 - Siap menjawab dengan merujuk **ID bukti** atau halaman laporan.
 
 ## Tips penyampaian
 - Jangan hafal angka tanpa bukti: sebut ID bukti tiap kali menyebut angka.
-- Jika ditanya kinerja/availability: jawab jujur "belum diukur, masuk R-03", bukan mengarang.
-- Jika ditanya kenapa Conditional Go bukan Go: sebut 5 checklist belum selesai dan 2 kriteria tertunda.
+- Jika ditanya kinerja/availability: sebut rata-rata 0,0126 dtk, p95 0,0248 dtk, availability 100% pada 60 probe/10 menit (EV-07 V-13/V-23).
+- Jika ditanya kenapa Conditional Go bukan Go: sebut checklist 9/11 (item 8 sebagian, item 9 belum) dan sisa administratif presentasi.

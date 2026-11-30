@@ -15,6 +15,7 @@ Thumbs.db
 *.bak
 .flyenv
 .flyenv/
+Laporan_Akhir_Presentasi.pptx
 
 # Dependensi & build (kalau nanti dipakai)
 vendor/
