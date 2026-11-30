@@ -60,17 +60,39 @@ function proses_checkout($config, $cart, $bayar){
             throw new Exception('Gagal menyimpan nota');
         }
 
-        $stok = $config->prepare('UPDATE barang SET stok = stok - ? WHERE id_barang = ? AND stok >= ?');
-        $detail = $config->prepare('INSERT INTO detail_nota (id_barang,id_nota,jumlah,total) VALUES(?,?,?,?)');
+        // R-10 lanjutan: gabungkan quantity per barang agar baris keranjang ganda tidak
+        // mengecek stok secara terpisah (yang bisa lolos tapi gagal saat potongan berurutan).
+        $agregat = array();
         foreach($cart as $isi){
-            $jumlah = (int)$isi['jumlah'];
-            if(!$stok->execute(array($jumlah, $isi['id_barang'], $jumlah))){
+            $id_barang = $isi['id_barang'];
+            if(!isset($agregat[$id_barang])){
+                $agregat[$id_barang] = array('nama' => $isi['nama_barang'], 'jumlah' => 0);
+            }
+            $agregat[$id_barang]['jumlah'] += (int)$isi['jumlah'];
+        }
+
+        $cek_stok = $config->prepare('SELECT stok FROM barang WHERE id_barang = ?');
+        foreach($agregat as $id_barang => $item){
+            $cek_stok->execute(array($id_barang));
+            $tersedia = (int)$cek_stok->fetchColumn();
+            if($tersedia < $item['jumlah']){
+                throw new Exception('Stok '.$item['nama'].' tidak cukup (diminta '.$item['jumlah'].', tersedia '.$tersedia.')');
+            }
+        }
+
+        $potong = $config->prepare('UPDATE barang SET stok = stok - ? WHERE id_barang = ? AND stok >= ?');
+        foreach($agregat as $id_barang => $item){
+            if(!$potong->execute(array($item['jumlah'], $id_barang, $item['jumlah']))){
                 throw new Exception('Gagal memotong stok');
             }
-            if($stok->rowCount() !== 1){
-                throw new Exception('Stok '.$isi['nama_barang'].' tidak cukup');
+            if($potong->rowCount() !== 1){
+                throw new Exception('Stok '.$item['nama'].' tidak cukup (diminta '.$item['jumlah'].')');
             }
-            if(!$detail->execute(array($isi['id_barang'], $id_nota, $jumlah, $isi['total']))){
+        }
+
+        $detail = $config->prepare('INSERT INTO detail_nota (id_barang,id_nota,jumlah,total) VALUES(?,?,?,?)');
+        foreach($cart as $isi){
+            if(!$detail->execute(array($isi['id_barang'], $id_nota, $isi['jumlah'], $isi['total']))){
                 throw new Exception('Gagal menyimpan detail nota');
             }
         }

@@ -17,6 +17,7 @@
 						$row = $config -> prepare($sql);
 						$row -> execute();
 						$q = $row -> fetch();
+						if($q && isset($q['stok'])){
 							if($q['stok'] == 3){	
 							if($q['stok'] == 2){	
 							if($q['stok'] == 1){	
@@ -37,7 +38,7 @@
 									</div>
 								</div>
 								";	
-							}}}
+							}}}}
 						?>
 				  <?php $hasil_barang = $lihat -> barang_row();?>
 				  <?php $hasil_kategori = $lihat -> kategori_row();?>

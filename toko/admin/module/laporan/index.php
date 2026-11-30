@@ -21,6 +21,7 @@
 						<br/>
 						<h4>Cari Laporan Per Bulan</h4>
 						<form method="post" action="index.php?page=laporan&cari=ok">
+							<?php echo csrf_input(); ?>
 							<table class="table table-striped">
 								<tr>
 									<th>
