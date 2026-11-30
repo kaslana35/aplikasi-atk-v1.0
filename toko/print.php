@@ -51,11 +51,11 @@
 						<?php $no++; }?>
 					</table>
 					<div class="pull-right">
-						Total : Rp.<?php echo number_format($total);?>,-
+						Total : <?php echo rupiah($total); ?>
 						<br/>
-						Bayar : Rp.<?php echo number_format((float)$struk['bayar']);?>,-
+						Bayar : <?php echo rupiah($struk['bayar']); ?>
 						<br/>
-						Kembali : Rp.<?php echo number_format((float)$struk['kembali']);?>,-
+						Kembali : <?php echo rupiah($struk['kembali']); ?>
 					</div>
 					<div class="clearfix"></div>
 					<center>

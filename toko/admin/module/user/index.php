@@ -67,7 +67,7 @@
 														  <div class="input-group-addon">
 															<i class="fa fa-user"></i>
 														  </div>
-															<input type="text" class="form-control" style="border-radius:0px;" name="nama" data-items="4" value="<?php echo $hasil['nm_member']; ?>" required="required"/>
+															<input type="text" class="form-control" style="border-radius:0px;" name="nama" data-items="4" value="<?php echo htmlspecialchars($hasil['nm_member'], ENT_QUOTES, 'UTF-8'); ?>" required="required"/>
 														</div>
 													</div>
 													<div class="control-group">
@@ -76,7 +76,7 @@
 														  <div class="input-group-addon">
 															<i class="fa fa-envelope-square"></i>
 														  </div>
-															<input type="email" class="form-control" style="border-radius:0px;" name="email" value="<?php echo $hasil['email']; ?>" required="required"/>
+															<input type="email" class="form-control" style="border-radius:0px;" name="email" value="<?php echo htmlspecialchars($hasil['email'], ENT_QUOTES, 'UTF-8'); ?>" required="required"/>
 														</div>
 													</div>
 													<div class="control-group">
@@ -85,7 +85,7 @@
 														  <div class="input-group-addon">
 															<i class="fa fa-phone"></i>
 														  </div>
-															<input type="text" class="form-control" style="border-radius:0px;" name="tlp" value="<?php echo $hasil['telepon']; ?>" required="required"/>
+															<input type="text" class="form-control" style="border-radius:0px;" name="tlp" value="<?php echo htmlspecialchars($hasil['telepon'], ENT_QUOTES, 'UTF-8'); ?>" required="required"/>
 														</div>
 													</div>
 													<div class="control-group">
@@ -94,13 +94,13 @@
 														  <div class="input-group-addon">
 															<i class="fa fa-user"></i>
 														  </div>
-															<input type="text" class="form-control" style="border-radius:0px;" name="nik" value="<?php echo $hasil['NIK']; ?>" required="required"/>
+															<input type="text" class="form-control" style="border-radius:0px;" name="nik" value="<?php echo htmlspecialchars($hasil['NIK'], ENT_QUOTES, 'UTF-8'); ?>" required="required"/>
 														</div>
 													</div>
 													<div class="control-group">
 														<label class="control-label" for="typeahead">Alamat </label>
 														<div class="controls">
-															<textarea  name="alamat" rows="3" class="form-control" style="border-radius:0px;" required="required"><?php echo $hasil['alamat_member']; ?></textarea>
+															<textarea  name="alamat" rows="3" class="form-control" style="border-radius:0px;" required="required"><?php echo htmlspecialchars($hasil['alamat_member'], ENT_QUOTES, 'UTF-8'); ?></textarea>
 														</div>
 													</div>
 													<br>

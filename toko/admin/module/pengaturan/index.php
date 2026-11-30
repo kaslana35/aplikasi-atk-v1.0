@@ -30,10 +30,10 @@
 								<form method="post" action="fungsi/edit/edit.php?pengaturan=ubah">
 								<?php echo csrf_input(); ?>
 								<tr>
-									<td><input class="form-control" name="namatoko" value="<?php echo $toko['nama_toko'];?>" placeholder="Nama Toko"></td>
-									<td><input class="form-control" name="alamat" value="<?php echo $toko['alamat_toko'];?>" placeholder="Alamat Toko"></td>
-									<td><input class="form-control" name="kontak" value="<?php echo $toko['tlp'];?>" placeholder="Kontak (Hp)"></td>
-									<td><input class="form-control" name="pemilik" value="<?php echo $toko['nama_pemilik'];?>" placeholder="Nama Pemilik Toko"></td>
+									<td><input class="form-control" name="namatoko" value="<?php echo htmlspecialchars($toko['nama_toko'], ENT_QUOTES, 'UTF-8');?>" placeholder="Nama Toko"></td>
+									<td><input class="form-control" name="alamat" value="<?php echo htmlspecialchars($toko['alamat_toko'], ENT_QUOTES, 'UTF-8');?>" placeholder="Alamat Toko"></td>
+									<td><input class="form-control" name="kontak" value="<?php echo htmlspecialchars($toko['tlp'], ENT_QUOTES, 'UTF-8');?>" placeholder="Kontak (Hp)"></td>
+									<td><input class="form-control" name="pemilik" value="<?php echo htmlspecialchars($toko['nama_pemilik'], ENT_QUOTES, 'UTF-8');?>" placeholder="Nama Pemilik Toko"></td>
 									<td><button id="tombol-simpan" class="btn btn-primary"><i class="fa fa-pencil"></i> Update Data</button></td>
 								</tr>
 								</form>

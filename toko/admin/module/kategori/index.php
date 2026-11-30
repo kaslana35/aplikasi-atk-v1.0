@@ -37,8 +37,8 @@
 							<?php echo csrf_input(); ?>
 							<table>
 								<tr>
-									<td style="width:15pc;"><input type="text" class="form-control" value="<?= $edit['nama_kategori'];?>" required name="kategori" placeholder="Masukan Kategori Barang Baru">
-										<input type="hidden" name="id" value="<?= $edit['id_kategori'];?>">
+									<td style="width:15pc;"><input type="text" class="form-control" value="<?= htmlspecialchars($edit['nama_kategori'], ENT_QUOTES, 'UTF-8');?>" required name="kategori" placeholder="Masukan Kategori Barang Baru">
+										<input type="hidden" name="id" value="<?= htmlspecialchars($edit['id_kategori'], ENT_QUOTES, 'UTF-8');?>">
 									</td>
 									<td style="padding-left:10px;"><button id="tombol-simpan" class="btn btn-primary"><i class="fa fa-edit"></i> Ubah Data</button></td>
 								</tr>
@@ -73,7 +73,7 @@
 							?>
 								<tr>
 									<td><?php echo $no;?></td>
-									<td><?php echo $isi['nama_kategori'];?></td>
+									<td><?php echo htmlspecialchars($isi['nama_kategori'], ENT_QUOTES, 'UTF-8');?></td>
 									<td><?php echo $isi['tgl_input'];?></td>
 									<td>
 										<a href="index.php?page=kategori&uid=<?php echo $isi['id_kategori'];?>"><button class="btn btn-warning">Edit</button></a>

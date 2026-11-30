@@ -9,6 +9,19 @@ function proses_checkout($config, $cart, $bayar){
     foreach($cart as $isi){
         $total += (float)$isi['total'];
     }
+
+    // Validasi input bayar: harus bilangan bulat dan tidak negatif
+    if(!integer_valid($bayar)){
+        return array(
+            'success' => false,
+            'message' => 'Nominal bayar tidak valid.',
+            'total' => $total,
+            'bayar' => 0,
+            'kembali' => -$total,
+            'id_nota' => ''
+        );
+    }
+
     $bayar = (float)$bayar;
     $hasil = array(
         'success' => false,

@@ -61,11 +61,11 @@
 									<tr>
 										<td><?php echo $no;?></td>
 										<td><?php echo $isi['id_barang'];?></td>
-										<td><?php echo $isi['nama_kategori'];?></td>
-										<td><?php echo $isi['nama_barang'];?></td>
-										<td><?php echo $isi['merk'];?></td>
-										<td>Rp.<?php echo number_format($isi['harga_beli']);?>,-</td>
-										<td>Rp.<?php echo number_format($isi['harga_jual']);?>,-</td>
+										<td><?php echo htmlspecialchars($isi['nama_kategori'], ENT_QUOTES, 'UTF-8');?></td>
+										<td><?php echo htmlspecialchars($isi['nama_barang'], ENT_QUOTES, 'UTF-8');?></td>
+										<td><?php echo htmlspecialchars($isi['merk'], ENT_QUOTES, 'UTF-8');?></td>
+										<td><?php echo rupiah($isi['harga_beli']); ?></td>
+										<td><?php echo rupiah($isi['harga_jual']); ?></td>
 										<td>
 											<?php if($isi['stok'] == '0'){?>
 												<button class="btn btn-danger"> Habis</button>
@@ -79,7 +79,7 @@
 											<?php if($isi['stok'] <=  '3'){?>
 												<form method="POST" action="fungsi/edit/edit.php?stok=edit">
 													<?php echo csrf_input(); ?>
-													<input type="text" name="restok" class="form-control">
+													<input type="number" min="0" step="1" required name="restok" class="form-control">
 													<input type="hidden" name="id" value="<?php echo $isi['id_barang'];?>" class="form-control">
 													<button class="btn btn-primary">
 														Restok
@@ -103,8 +103,8 @@
 								<tfoot>
 									<tr>
 										<th colspan="5">Total </td>
-										<th>Rp.<?php echo number_format($totalBeli);?>,-</td>
-										<th>Rp.<?php echo number_format($totalJual);?>,-</td>
+										<th><?php echo rupiah($totalBeli); ?></td>
+										<th><?php echo rupiah($totalJual); ?></td>
 										<th><?php echo $totalStok;?></td>
 										<th colspan="2" style="background:#ddd"></th>
 									</tr>
@@ -142,7 +142,7 @@
 												<select name="kategori" class="form-control" required>
 													<option value="#">Pilih Kategori</option>
 													<?php  $kat = $lihat -> kategori(); foreach($kat as $isi){ 	?>
-													<option value="<?php echo $isi['id_kategori'];?>"><?php echo $isi['nama_kategori'];?></option>
+													<option value="<?php echo htmlspecialchars($isi['id_kategori'], ENT_QUOTES, 'UTF-8');?>"><?php echo htmlspecialchars($isi['nama_kategori'], ENT_QUOTES, 'UTF-8');?></option>
 													<?php }?>
 												</select>
 												</td>
@@ -157,11 +157,11 @@
 											</tr>
 											<tr>
 												<td>Harga Beli</td>
-												<td><input type="number" placeholder="Harga beli" required class="form-control" name="beli"></td>
+												<td><input type="text" inputmode="numeric" pattern="[0-9]+" placeholder="Harga beli" required class="form-control angka-saja" name="beli"></td>
 											</tr>
 											<tr>
 												<td>Harga Jual</td>
-												<td><input type="number" placeholder="Harga Jual" required class="form-control"  name="jual"></td>
+												<td><input type="text" inputmode="numeric" pattern="[0-9]+" placeholder="Harga Jual" required class="form-control angka-saja"  name="jual"></td>
 											</tr>
 											<tr>
 												<td>Satuan Barang</td>
@@ -175,7 +175,7 @@
 											</tr>
 											<tr>
 												<td>Stok</td>
-												<td><input type="number" required Placeholder="Stok" class="form-control"  name="stok"></td>
+												<td><input type="text" inputmode="numeric" pattern="[0-9]+" required Placeholder="Stok" class="form-control angka-saja"  name="stok"></td>
 											</tr>
 											<tr>
 												<td>Tanggal Input</td>
@@ -194,4 +194,11 @@
               	</div>
           	</section>
       	</section>
+<script>
+$(function(){
+	$('.angka-saja').on('input', function(){
+		$(this).val($(this).val().replace(/[^0-9]/g, ''));
+	});
+});
+</script>
 	

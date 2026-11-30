@@ -49,7 +49,7 @@
                   <div class="fa fa-bars tooltips" data-placement="right" data-original-title="Toggle Navigation"></div>
               </div>
             <!--logo start-->
-            <a href="index.php" class="logo"><b><?php echo isset($toko['nama_toko']) ? $toko['nama_toko'] : ''; ?></b> <small style="padding-left:5px;font-size:13px;"><?php echo isset($toko['alamat_toko']) ? $toko['alamat_toko'] : ''; ?></small></a>
+            <a href="index.php" class="logo"><b><?php echo isset($toko['nama_toko']) ? htmlspecialchars($toko['nama_toko'], ENT_QUOTES, 'UTF-8') : ''; ?></b> <small style="padding-left:5px;font-size:13px;"><?php echo isset($toko['alamat_toko']) ? htmlspecialchars($toko['alamat_toko'], ENT_QUOTES, 'UTF-8') : ''; ?></small></a>
             <!--logo end-->
             <div class="nav notify-row" id="top_menu">
                 <!--  notification start -->

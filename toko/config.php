@@ -46,6 +46,36 @@ ini_set('error_log', $log_dir.'/php_error.log');
 		return in_array($page, $daftar, true);
 	}
 
+	// Validasi input master barang
+	function teks_bersih($nilai, $maks = 255){
+		$nilai = is_scalar($nilai) ? (string)$nilai : '';
+		$nilai = trim(strip_tags($nilai));
+		return function_exists('mb_substr') ? mb_substr($nilai, 0, $maks) : substr($nilai, 0, $maks);
+	}
+	function id_barang_valid($id){
+		return (bool)preg_match('/^[A-Za-z0-9_-]{1,50}$/', (string)$id);
+	}
+	function angka_valid($nilai){
+		return is_numeric($nilai) && (float)$nilai >= 0;
+	}
+	function integer_valid($nilai){
+		return filter_var($nilai, FILTER_VALIDATE_INT) !== false && (int)$nilai >= 0;
+	}
+	function kategori_valid($config, $id){
+		if(!ctype_digit((string)$id)) return false;
+		$row = $config -> prepare('SELECT COUNT(*) FROM kategori WHERE id_kategori=?');
+		$row -> execute(array((int)$id));
+		return $row -> fetchColumn() > 0;
+	}
+	function barang_id_ada($config, $id){
+		$row = $config -> prepare('SELECT COUNT(*) FROM barang WHERE id_barang=?');
+		$row -> execute(array($id));
+		return $row -> fetchColumn() > 0;
+	}
+	function rupiah($nilai){
+		return 'Rp ' . number_format((float)$nilai, 0, ',', '.');
+	}
+
 	$view = 'fungsi/view/view.php'; // direktori fungsi select data
 ?>
 

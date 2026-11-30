@@ -12,6 +12,9 @@ Thumbs.db
 .vscode/
 *.tmp
 ~$*
+*.bak
+.flyenv
+.flyenv/
 
 # Dependensi & build (kalau nanti dipakai)
 vendor/

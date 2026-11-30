@@ -41,11 +41,11 @@
 								</tr>
 								<tr>
 									<td>Nama Barang</td>
-									<td><?php echo $hasil['nama_barang'];?></td>
+									<td><?php echo htmlspecialchars($hasil['nama_barang'], ENT_QUOTES, 'UTF-8');?></td>
 								</tr>
 								<tr>
 									<td>Merk Barang</td>
-									<td><?php echo $hasil['merk'];?></td>
+									<td><?php echo htmlspecialchars($hasil['merk'], ENT_QUOTES, 'UTF-8');?></td>
 								</tr>
 								<tr>
 									<td>Harga Beli</td>

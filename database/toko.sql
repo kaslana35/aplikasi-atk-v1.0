@@ -32,10 +32,10 @@ CREATE TABLE `barang` (
   `id_kategori` int NOT NULL,
   `nama_barang` text NOT NULL,
   `merk` varchar(255) NOT NULL,
-  `harga_beli` varchar(255) NOT NULL,
-  `harga_jual` varchar(255) NOT NULL,
+  `harga_beli` int unsigned NOT NULL,
+  `harga_jual` int unsigned NOT NULL,
   `satuan_barang` varchar(255) NOT NULL,
-  `stok` text NOT NULL,
+  `stok` int unsigned NOT NULL,
   `tgl_input` varchar(255) NOT NULL,
   `tgl_update` varchar(255) DEFAULT NULL,
   `id_member` int NOT NULL
@@ -186,7 +186,7 @@ CREATE TABLE `penjualan` (
   `id_penjualan` int NOT NULL,
   `id_barang` varchar(255) NOT NULL,
   `id_member` int NOT NULL,
-  `jumlah` varchar(255) NOT NULL,
+  `jumlah` int unsigned NOT NULL,
   `total` double NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 

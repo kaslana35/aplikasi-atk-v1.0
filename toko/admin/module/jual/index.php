@@ -88,7 +88,7 @@
 															<input type="hidden" name="id" value="<?php echo $isi['id_penjualan'];?>" class="form-control">
 															<input type="hidden" name="id_barang" value="<?php echo $isi['id_barang'];?>" class="form-control">
 													</td>
-													<td>Rp.<?php echo number_format($isi['total']);?>,-</td>
+													<td><?php echo rupiah($isi['total']); ?></td>
 													<td><?php echo htmlspecialchars($isi['nm_member'], ENT_QUOTES, 'UTF-8');?></td>
 													<td>
 															<button type="submit" class="btn btn-warning">Update</button>
@@ -111,8 +111,8 @@
 											// proses bayar dan ke nota (R-09/R-10)
 											if(isset($_GET['nota']) && $_GET['nota'] === 'yes') {
 												require 'fungsi/checkout.php';
-												$bayar = isset($_POST['bayar']) ? (float)$_POST['bayar'] : 0;
-												$checkout = proses_checkout($config, $hasil_penjualan, $bayar);
+												$bayar_mentah = isset($_POST['bayar']) ? $_POST['bayar'] : '';
+												$checkout = proses_checkout($config, $hasil_penjualan, $bayar_mentah);
 												$total = $checkout['total'];
 												$bayar = $checkout['bayar'];
 												$hitung = $checkout['kembali'];
@@ -145,7 +145,7 @@
 													<td><input type="text" class="form-control" name="total" value="<?php echo $total_bayar;?>" readonly></td>
 												
 													<td>Bayar  </td>
-													<td><input type="text" class="form-control" name="bayar" value="<?php echo $bayar;?>"></td>
+													<td><input type="number" min="0" step="1" required class="form-control" name="bayar" value="<?php echo $bayar;?>"></td>
 													<td><button class="btn btn-success"><i class="fa fa-shopping-cart"></i> Bayar</button>
 													<?php if(isset($_GET['nota']) && $_GET['nota'] === 'yes') {?>
 													 <a class="btn btn-danger" href="fungsi/hapus/hapus.php?penjualan=jual">

@@ -6,7 +6,7 @@ if(!empty($_SESSION['admin'])){
 		die('Token CSRF tidak valid.');
 	}
 	if(!empty($_GET['kategori'])){
-		$nama= $_POST['kategori'];
+		$nama= teks_bersih(isset($_POST['kategori']) ? $_POST['kategori'] : '', 100);
 		$tgl= date("j F Y, G:i");
 		$data[] = $nama;
 		$data[] = $tgl;
@@ -16,25 +16,36 @@ if(!empty($_SESSION['admin'])){
 		echo '<script>window.location="../../index.php?page=kategori&&success=tambah-data"</script>';
 	}
 	if(!empty($_GET['barang'])){
-		$id = $_POST['id'];
-		$kategori = $_POST['kategori'];
-		$nama = $_POST['nama'];
-		$merk = $_POST['merk'];
-		$beli = $_POST['beli'];
-		$jual = $_POST['jual'];
-		$satuan = $_POST['satuan'];
-		$stok = $_POST['stok'];
-		$tgl = $_POST['tgl'];
+		$id = teks_bersih(isset($_POST['id']) ? $_POST['id'] : '', 50);
+		$kategori = teks_bersih(isset($_POST['kategori']) ? $_POST['kategori'] : '', 20);
+		$nama = teks_bersih(isset($_POST['nama']) ? $_POST['nama'] : '', 255);
+		$merk = teks_bersih(isset($_POST['merk']) ? $_POST['merk'] : '', 100);
+		$beli = isset($_POST['beli']) ? $_POST['beli'] : '';
+		$jual = isset($_POST['jual']) ? $_POST['jual'] : '';
+		$satuan = teks_bersih(isset($_POST['satuan']) ? $_POST['satuan'] : '', 50);
+		$stok = isset($_POST['stok']) ? $_POST['stok'] : '';
+		$tgl = teks_bersih(isset($_POST['tgl']) ? $_POST['tgl'] : '', 100);
 		$id_member=$_SESSION['admin']['id_member'];
 
+		$valid = id_barang_valid($id)
+			&& kategori_valid($config, $kategori)
+			&& integer_valid($beli) && integer_valid($jual) && integer_valid($stok)
+			&& $nama !== '' && $merk !== '' && $satuan !== ''
+			&& !barang_id_ada($config, $id);
+
+		if(!$valid){
+			echo '<script>alert("Data barang tidak valid. Periksa ID, kategori, harga, dan stok.");window.location="../../index.php?page=barang"</script>';
+			return;
+		}
+
 		$data[] = $id;
-		$data[] = $kategori;
+		$data[] = (int)$kategori;
 		$data[] = $nama;
 		$data[] = $merk;
-		$data[] = $beli;
-		$data[] = $jual;
+		$data[] = (float)$beli;
+		$data[] = (float)$jual;
 		$data[] = $satuan;
-		$data[] = $stok;
+		$data[] = (int)$stok;
 		$data[] = $tgl;
 		$data[] = $id_member;
 

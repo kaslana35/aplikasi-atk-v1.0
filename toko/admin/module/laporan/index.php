@@ -111,7 +111,7 @@
 										<td><?php echo htmlspecialchars($isi['nama_barang'], ENT_QUOTES, 'UTF-8');?></td>
 										<td><?php echo htmlspecialchars($isi['nama_kategori'], ENT_QUOTES, 'UTF-8');?></td>
 										<td><?php echo $isi['jumlah'];?> </td>
-										<td>Rp.<?php echo number_format($isi['total']);?>,-</td>
+										<td><?php echo rupiah($isi['total']); ?></td>
 										<td><?php echo htmlspecialchars($isi['nm_member'], ENT_QUOTES, 'UTF-8');?></td>
 										<td><?php echo htmlspecialchars($isi['tanggal_input'], ENT_QUOTES, 'UTF-8');?></td>
 									</tr>
@@ -122,7 +122,7 @@
 									<tr>
 										<th colspan="5">Total Terjual</th>
 										<th><?php echo $jumlah;?></th>
-										<th>Rp.<?php echo number_format($bayar);?>,-</th>
+										<th><?php echo rupiah($bayar); ?></th>
 										<th colspan="2" style="background:#ddd"></th>
 									</tr>
 								</tfoot>
@@ -157,7 +157,7 @@
 										<td><?php echo htmlspecialchars($isi['id_barang'], ENT_QUOTES, 'UTF-8');?></td>
 										<td><?php echo htmlspecialchars($isi['nama_barang'], ENT_QUOTES, 'UTF-8');?></td>
 										<td><?php echo $isi['jumlah'];?> </td>
-										<td>Rp.<?php echo number_format($isi['total']);?>,-</td>
+										<td><?php echo rupiah($isi['total']); ?></td>
 										<td><?php echo htmlspecialchars($isi['nm_member'], ENT_QUOTES, 'UTF-8');?></td>
 										<td><?php echo htmlspecialchars($isi['tanggal_input'], ENT_QUOTES, 'UTF-8');?></td>
 									</tr>
@@ -168,7 +168,7 @@
 									<tr>
 										<th colspan="3">Total Terjual</th>
 										<th><?php echo $jumlah;?></th>
-										<th>Rp.<?php echo number_format($bayar);?>,-</th>
+										<th><?php echo rupiah($bayar); ?></th>
 										<th colspan="2" style="background:#ddd"></th>
 									</tr>
 								</tfoot>

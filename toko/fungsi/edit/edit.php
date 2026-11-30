@@ -26,8 +26,8 @@ if(!empty($_SESSION['admin'])){
 	}
 
 	if(!empty($_GET['kategori'])){
-		$nama= htmlentities($_POST['kategori']);
-		$id= htmlentities($_POST['id']);
+		$nama= teks_bersih(isset($_POST['kategori']) ? $_POST['kategori'] : '', 100);
+		$id= (int)(isset($_POST['id']) ? $_POST['id'] : 0);
 		$data[] = $nama;
 		$data[] = $id;
 		$sql = 'UPDATE kategori SET  nama_kategori=? WHERE id_kategori=?';
@@ -37,8 +37,13 @@ if(!empty($_SESSION['admin'])){
 	}
 
 	if(!empty($_GET['stok'])){
-		$restok = htmlentities($_POST['restok']);
-		$id = htmlentities($_POST['id']);
+		$restok = isset($_POST['restok']) ? $_POST['restok'] : '';
+		$id = teks_bersih(isset($_POST['id']) ? $_POST['id'] : '', 50);
+		if(!integer_valid($restok) || !barang_id_ada($config, $id)){
+			echo '<script>alert("Jumlah restok tidak valid.");window.location="../../index.php?page=barang"</script>';
+			return;
+		}
+		$restok = (int)$restok;
 		$dataS[] = $id;
 		$sqlS = 'select*from barang WHERE id_barang=?';
 		$rowS = $config -> prepare($sqlS);
@@ -56,24 +61,35 @@ if(!empty($_SESSION['admin'])){
 	}
 
 	if(!empty($_GET['barang'])){
-		$id = htmlentities($_POST['id']);
-		$kategori = htmlentities($_POST['kategori']);
-		$nama = htmlentities($_POST['nama']);
-		$merk = htmlentities($_POST['merk']);
-		$beli = htmlentities($_POST['beli']);
-		$jual = htmlentities($_POST['jual']);
-		$satuan = htmlentities($_POST['satuan']);
-		$stok = htmlentities($_POST['stok']);
-		$tgl = htmlentities($_POST['tgl']);
+		$id = teks_bersih(isset($_POST['id']) ? $_POST['id'] : '', 50);
+		$kategori = teks_bersih(isset($_POST['kategori']) ? $_POST['kategori'] : '', 20);
+		$nama = teks_bersih(isset($_POST['nama']) ? $_POST['nama'] : '', 255);
+		$merk = teks_bersih(isset($_POST['merk']) ? $_POST['merk'] : '', 100);
+		$beli = isset($_POST['beli']) ? $_POST['beli'] : '';
+		$jual = isset($_POST['jual']) ? $_POST['jual'] : '';
+		$satuan = teks_bersih(isset($_POST['satuan']) ? $_POST['satuan'] : '', 50);
+		$stok = isset($_POST['stok']) ? $_POST['stok'] : '';
+		$tgl = teks_bersih(isset($_POST['tgl']) ? $_POST['tgl'] : '', 100);
 		$id_member=$_SESSION['admin']['id_member'];
 
-		$data[] = $kategori;
+		$valid = id_barang_valid($id)
+			&& barang_id_ada($config, $id)
+			&& kategori_valid($config, $kategori)
+			&& integer_valid($beli) && integer_valid($jual) && integer_valid($stok)
+			&& $nama !== '' && $merk !== '' && $satuan !== '';
+
+		if(!$valid){
+			echo '<script>alert("Data barang tidak valid. Periksa ID, kategori, harga, dan stok.");window.location="../../index.php?page=barang"</script>';
+			return;
+		}
+
+		$data[] = (int)$kategori;
 		$data[] = $nama;
 		$data[] = $merk;
-		$data[] = $beli;
-		$data[] = $jual;
+		$data[] = (float)$beli;
+		$data[] = (float)$jual;
 		$data[] = $satuan;
-		$data[] = $stok;
+		$data[] = (int)$stok;
 		$data[] = $tgl;
 		$data[] = $id_member;
 		$data[] = $id;
