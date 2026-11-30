@@ -159,11 +159,16 @@
 
 			
 			function periode_jual($periode){
-				$sql ="SELECT * from detail_nota 
-					   left join nota on detail_nota.id_nota=nota.id_nota  
-					   left join barang on detail_nota.id_barang=barang.id_barang 
-					   left join kategori on kategori.id_kategori=barang.id_kategori 
-					   left join member on member.id_member=nota.id_member WHERE nota.periode = ?";
+				// Pilih kolom eksplisit: SELECT * membuat nota.total menimpa detail_nota.total
+				$sql ="SELECT detail_nota.id_barang, detail_nota.id_nota, detail_nota.jumlah,
+						detail_nota.total, barang.nama_barang, kategori.nama_kategori,
+						member.nm_member, nota.tanggal_input
+						from detail_nota
+						left join nota on detail_nota.id_nota=nota.id_nota
+						left join barang on detail_nota.id_barang=barang.id_barang
+						left join kategori on kategori.id_kategori=barang.id_kategori
+						left join member on member.id_member=nota.id_member
+						WHERE nota.periode = ?";
 				$row = $this-> db -> prepare($sql);
 				$row -> execute(array($periode));
 				$hasil = $row -> fetchAll();

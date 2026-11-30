@@ -78,6 +78,31 @@ try{
 
     $laporan = $lihat->jual();
     uji('AUT-12', 'Query laporan penjualan valid', is_array($laporan) && count($laporan) >= 1);
+
+    uji('AUT-13', 'Whitelist menerima sub-modul & menolak traversal',
+        modul_diizinkan('barang/edit') && modul_diizinkan('barang/details') && !modul_diizinkan('../../config'));
+
+    $sumber_laporan = file_get_contents($root . 'admin/module/laporan/index.php');
+    uji('AUT-14', 'Form cari laporan memiliki token CSRF', strpos($sumber_laporan, 'csrf_input()') !== false);
+
+    $config->exec("UPDATE barang SET stok=3 WHERE id_barang='BR001'");
+    $baris = $config->query('SELECT p.*, b.nama_barang FROM penjualan p LEFT JOIN barang b ON p.id_barang=b.id_barang LIMIT 1')->fetch(PDO::FETCH_ASSOC);
+    $dua_baris = array($baris, $baris);
+    $gagal_agregat = proses_checkout($config, $dua_baris, 16000);
+    $pesan_agregat = $gagal_agregat['message'];
+    $config->exec("UPDATE barang SET stok=5 WHERE id_barang='BR001'");
+    $sukses_agregat = proses_checkout($config, $dua_baris, 16000);
+    $stok_akhir = $config->query("SELECT stok FROM barang WHERE id_barang='BR001'")->fetchColumn();
+    uji('AUT-15', 'Stok diagregat per barang (2 baris @2)',
+        !$gagal_agregat['success'] && strpos($pesan_agregat, 'diminta 4') !== false
+        && strpos($pesan_agregat, 'tersedia 3') !== false
+        && $sukses_agregat['success'] && $stok_akhir == 1,
+        $pesan_agregat);
+
+    $periode = $lihat->periode_jual('12-2026');
+    uji('AUT-16', 'Laporan periode memakai total item, bukan nota.total',
+        count($periode) === 1 && (float)$periode[0]['total'] === 8000.0,
+        'total=' . (isset($periode[0]['total']) ? $periode[0]['total'] : 'tidak ada'));
 }catch(Exception $e){
     uji('AUT-ERR', 'Tidak ada exception saat eksekusi', false, $e->getMessage());
 }finally{
