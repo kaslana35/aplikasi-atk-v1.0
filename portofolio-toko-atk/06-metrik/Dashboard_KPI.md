@@ -21,7 +21,7 @@ Status: **Hijau** = target tercapai, **Kuning** = belum terukur/sebagian, **Mera
 - Defect density = 8 &divide; 2,106 KLOC = 3,80/KLOC (baseline v1). Total 2.106 baris PHP dihitung dari seluruh `*.php` di direktori `toko/`.
 - Requirement coverage = 8 requirement &divide; 8 &times; 100% = 100%. Daftar requirement: (1) login; (2) cari &amp; tambah keranjang; (3) update jumlah/stok; (4) bayar &amp; nota; (5) struk cetak; (6) reset keranjang; (7) laporan penjualan; (8) ganti foto.
 - Indikator 5&ndash;6 sudah diukur (20 request). Indikator 7 baru mencakup sesi uji singkat, bukan availability 24 jam, sehingga tetap Kuning.
-- Indikator 8 hijau (9/11 = 82%), tetapi keputusan tetap **Conditional Go** karena R-02 dan availability 24 jam masih tertunda.
+- Indikator 8 hijau (9/11 = 82%), tetapi keputusan tetap **Conditional Go** karena availability 24 jam (R-03) belum lengkap; R-02 sudah selesai (12 test otomatis + requirement coverage 100%).
 
 ## Tindakan terkait KPI
 | Indikator | Rekomendasi |

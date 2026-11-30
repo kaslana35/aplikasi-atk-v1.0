@@ -149,7 +149,7 @@ Catatan      : Output di bawah adalah ringkasan dari eksekusi nyata pada sesi ke
              Checkout stok=0 -> gagal "Stok Pensil Mekanik tidak cukup", nota tidak bertambah.
              Render index.php?page=jual -> tidak fatal, token CSRF hadir.
   Bukti    : 03-evidence/Konkurensi_Checkout.md
-  Catatan  : implementasi belum di-commit.
+  Catatan  : implementasi di-commit sebagai 5775ebc.
 
 [V-20] Verifikasi R-02 (test otomatis)
   Perintah : php 06-metrik/run_tests.php
@@ -157,7 +157,8 @@ Catatan      : Output di bawah adalah ringkasan dari eksekusi nyata pada sesi ke
              DB uji toko_test_otomatis dibuat dari fixture lalu dihapus setelah uji.
   Bukti    : 06-metrik/Hasil_Test_Otomatis.md, 06-metrik/fixture_test.sql,
              .github/workflows/tests.yml
-  Catatan  : code coverage belum diukur (tidak ada driver xdebug/pcov), jadi R-02 baru sebagian.
+  Catatan  : requirement coverage 100% (8/8) memenuhi alternatif rubrik P12 ("code coverage
+             atau requirement coverage"), jadi R-02 dinyatakan selesai.
 
 [V-21] Verifikasi R-03 lanjutan (monitoring availability)
   Perintah : php 03-evidence/availability_probe.php 10 3

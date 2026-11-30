@@ -62,12 +62,12 @@ tercantum di Bagian 7.1 laporan akhir.
 - `12bbb26` &mdash; fase 1&ndash;2: R-01 password_hash, R-04 MIME server-side, R-05 CSRF,
   R-06 uji restore, R-07 env config, R-03 pengukuran kinerja (sebagian), serta perbaikan aset 404
 - `6a29d10` &mdash; pembaruan laporan &amp; portofolio fase 1&ndash;2
-- R-09/R-10 (belum di-commit): `toko/fungsi/checkout.php`, trigger `ubahStok`, uji 20 checkout konkuren
-- R-02/R-03 (belum di-commit): test runner + CI, probe availability 10 sampel
+- `5775ebc` &mdash; R-09/R-10 (`toko/fungsi/checkout.php`, trigger `ubahStok`, uji konkuren) dan R-02/R-03 (test runner, CI, probe availability)
+- `b76bcdd` &mdash; finalisasi laporan &amp; bukti R-09&ndash;R-12
 
 ## Status kelengkapan
 - Test case, defect log, bukti eksekusi, KPI, laporan, metrik kinerja, dan uji restore: **tersedia**
-- Rekomendasi R-01/R-04/R-05/R-06/R-07/R-08/R-09/R-10/R-11/R-12: **selesai**; R-02/R-03 **sebagian** (12 test lolos, coverage belum terukur; probe 10 sampel, log 24 jam belum)
+- Rekomendasi R-01/R-02/R-04/R-05/R-06/R-07/R-08/R-09/R-10/R-11/R-12: **selesai**; R-03 **sebagian** (probe 10 sampel, log 24 jam belum)
 - Template peer review dan smoke test browser: **tersedia, belum diisi**
 - Slide outline dan skrip demo: **tersedia** (`08-presentasi/`); video cadangan belum direkam
 
