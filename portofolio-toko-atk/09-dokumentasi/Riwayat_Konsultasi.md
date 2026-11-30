@@ -57,6 +57,22 @@ Dijalankan pada DB uji `toko_regresi` (dibuat dari salinan DB, lalu dihapus sete
 
 ---
 
+## 01 Desember 2026 — Adaptasi FlyEnv & hardening lanjutan
+
+| Topik | Ringkasan |
+|---|---|
+| Lingkungan | Server lokal beralih dari `php -S localhost:8080` ke **FlyEnv** `http://aplikasiatk.test:8080`; host DB diset `127.0.0.1` di `config.php`, `.env.example`, dan `run_tests.php`. |
+| Schema | `barang.harga_beli`, `harga_jual`, `stok`, dan `penjualan.jumlah` diubah ke **INT UNSIGNED**. `database/toko.sql` disesuaikan; backup di `backups/toko_sebelum_int.sql`. |
+| Validasi angka | `integer_valid()` (`FILTER_VALIDATE_INT`) menggantikan `angka_valid()` untuk harga, stok, restok, dan bayar. Notasi `1e3`/`1E3`, desimal `1000.5`, dan angka negatif ditolak. Form memakai `inputmode="numeric" pattern="[0-9]+"` + JS `.angka-saja`. |
+| Sanitasi | Kategori memakai `teks_bersih()`. Output `nama_kategori`, `nm_member`, `alamat_member`, data toko, dan nama toko di header di-escape dengan `htmlspecialchars()`. |
+| Format rupiah | Helper `rupiah()` menghasilkan `Rp 3.000`, menggantikan format lama `Rp.3,000,-` di 12 titik (barang, jual, laporan, struk). |
+| Keamanan hapus & session | `hapus.php` kini hanya menerima **POST + token CSRF**; link hapus di kategori dan jual diubah jadi form POST. `login.php` menambah `session_regenerate_id(true)`. |
+| Uji keamanan | GET hapus tanpa token → ditolak; POST dengan token → berhasil; login tetap sukses setelah regenerasi session. |
+| Test | Fixture memakai periode unik `99-2099` agar tidak tabrakan dengan nota hasil test saat tanggal berubah; **16/16 tetap LULUS**. |
+| Commit | `8d27a5a`, `ab69f82`, `e8c552b`, `fd69bca`. |
+
+---
+
 ## Status akhir
 
 | Indikator | Nilai |
