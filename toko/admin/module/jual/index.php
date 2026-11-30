@@ -52,8 +52,11 @@
 							<div class="panel panel-primary">
 								<div class="panel-heading">
 									<h4><i class="fa fa-shopping-cart"></i> KASIR
-									<a class="btn btn-danger pull-right" style="margin-top:-0.5pc;" href="fungsi/hapus/hapus.php?penjualan=jual">
-										<b>RESET KERANJANG</b></a>
+									<form method="POST" action="fungsi/hapus/hapus.php" style="display:inline">
+											<?php echo csrf_input(); ?>
+											<input type="hidden" name="penjualan" value="jual">
+											<button class="btn btn-danger pull-right" style="margin-top:-0.5pc;"><b>RESET KERANJANG</b></button>
+										</form>
 									</h4>
 								</div>
 								<div class="panel-body">
@@ -93,9 +96,12 @@
 													<td>
 															<button type="submit" class="btn btn-warning">Update</button>
 														</form>
-														<a href="fungsi/hapus/hapus.php?jual=jual&id=<?php echo $isi['id_penjualan'];?>&brg=<?php echo $isi['id_barang'];?>
-														&jml=<?php echo $isi['jumlah']; ?>"  class="btn btn-danger"><i class="fa fa-times"></i>
-														</a>
+														<form method="POST" action="fungsi/hapus/hapus.php" style="display:inline" onsubmit="return confirm('Hapus barang dari keranjang ?');">
+															<?php echo csrf_input(); ?>
+															<input type="hidden" name="jual" value="jual">
+															<input type="hidden" name="id" value="<?php echo htmlspecialchars($isi['id_penjualan'], ENT_QUOTES, 'UTF-8');?>">
+															<button class="btn btn-danger"><i class="fa fa-times"></i></button>
+														</form>
 													</td>
 												</tr>
 												<?php $no++; $total_bayar += $isi['total'];}?>
@@ -147,9 +153,7 @@
 													<td>Bayar  </td>
 													<td><input type="number" min="0" step="1" required class="form-control" name="bayar" value="<?php echo $bayar;?>"></td>
 													<td><button class="btn btn-success"><i class="fa fa-shopping-cart"></i> Bayar</button>
-													<?php if(isset($_GET['nota']) && $_GET['nota'] === 'yes') {?>
-													 <a class="btn btn-danger" href="fungsi/hapus/hapus.php?penjualan=jual">
-														<b>RESET</b></a><?php }?></td>
+													</td>
 												</tr>
 											</form>
 											<tr>

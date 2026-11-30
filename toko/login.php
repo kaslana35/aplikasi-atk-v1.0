@@ -31,6 +31,7 @@
 		}
 
 		if($valid){
+			session_regenerate_id(true);
 			unset($hasil['pass']);
 			$_SESSION['admin'] = $hasil;
 			echo '<script>alert("Login Sukses");window.location="index.php"</script>';
